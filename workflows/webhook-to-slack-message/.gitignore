@@ -1,0 +1,25 @@
+# Raw/unsanitised workflow exports — never commit these directly
+*.raw.json
+*_unsanitised.json
+*_backup.json
+
+# Environment and secrets
+.env
+*.env
+.env.local
+
+# n8n internal data
+.n8n/
+n8n-data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temp files
+*.tmp
+tmp/
