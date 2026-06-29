@@ -22,6 +22,7 @@ Use cases:
 ## Architecture
 
 - Webhook (HTTP POST) → Send Slack Message → #channel
+
 ---
 
 ## Nodes Used
