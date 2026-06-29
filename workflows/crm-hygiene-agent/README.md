@@ -26,6 +26,9 @@ This agent automates the detection and surfaces it before humans even open the C
 ---
 
 ## Architecture
+
+- Schedule Trigger → CRM API (HTTP Node) → Filter/Transform → Claude AI Reasoning → Slack / Email Output
+
 ---
 
 ## Credentials Required
