@@ -1,47 +1,41 @@
-
+{
   "name": "Webhook to Slack Message",
   "nodes": [
     {
       "parameters": {
-        "path": "b6bed07f-0808-4ebb-ba40-5d76a07a2927",
+        "path": "WEBHOOK_PATH_REDACTED",
         "options": {
           "responseData": ""
         }
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
-      "position": [
-        0,
-        0
-      ],
+      "position": [0, 0],
       "id": "9d4e53c0-5aca-4101-b47e-a73967890923",
       "name": "Webhook",
-      "webhookId": "b6bed07f-0808-4ebb-ba40-5d76a07a2927"
+      "webhookId": "WEBHOOK_PATH_REDACTED"
     },
     {
       "parameters": {
         "select": "channel",
         "channelId": {
           "__rl": true,
-          "value": "C0BCAQRBR6U",
+          "value": "SLACK_CHANNEL_ID",
           "mode": "list",
-          "cachedResultName": "all-n8n-automations"
+          "cachedResultName": "your-channel-name"
         },
         "text": "This is a test",
         "otherOptions": {}
       },
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.5,
-      "position": [
-        208,
-        0
-      ],
+      "position": [208, 0],
       "id": "ba880786-dc48-40bc-aa63-4e197ed33f5f",
       "name": "Send a message",
-      "webhookId": "9198c45c-c15b-40ad-b2c9-6d30dc9d9a55",
+      "webhookId": "WEBHOOK_ID_REDACTED",
       "credentials": {
         "slackApi": {
-          "id": "hnp6BmzKDILSvAL9",
+          "id": "SLACK_CREDENTIAL_ID",
           "name": "Slack account"
         }
       }
@@ -67,10 +61,10 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "f3d83ca4-0480-4d32-8c9c-eca847ef4a6d",
+  "versionId": "VERSION_ID_REDACTED",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "a191434bf86663530c819b6f500c74677f59141dc3ebeaa8b224043990338366"
+    "instanceId": "INSTANCE_ID_REDACTED"
   },
   "nodeGroups": [],
   "id": "5Kiz5TQNFUO7O1G0",
