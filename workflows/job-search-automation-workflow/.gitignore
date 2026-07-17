@@ -1,0 +1,18 @@
+# Never commit real credentials, exported n8n credential files, or env files
+.env
+*.env
+credentials.json
+n8n-credentials*.json
+
+# Local n8n data
+.n8n/
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+
+# Personal data that may get generated locally when testing this workflow
+/output/
+*.docx
+!assets/*.docx

@@ -1,0 +1,1540 @@
+{
+  "name": "Job Search Automation Workflow - Main",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c48c15f8-08f4-4b07-b12a-f3ddb3a567cc",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "hKByXkMQaC5Qt9UMN",
+          "mode": "list",
+          "cachedResultName": "Linkedin Jobs Scraper (curious_coder/linkedin-jobs-scraper)",
+          "cachedResultUrl": "https://console.apify.com/actors/hKByXkMQaC5Qt9UMN/input"
+        },
+        "customBody": "{\n  \"count\": 50,\n  \"scrapeCompany\": true,\n  \"splitByLocation\": false,\n  \"urls\": [\n    \"https://www.linkedin.com/jobs/search?keywords=program%20manager%20OR%20program%20director%20OR%20strategy%20OR%20project%20manager%20OR%20Sales%20Operations%20OR%20RevOps&location=Bengaluru\"\n  ]\n}",
+        "timeout": {},
+        "memory": 512
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        192,
+        0
+      ],
+      "id": "5f921cf1-a5a7-4723-ae0e-fa80a176263f",
+      "name": "Run an Actor and get dataset",
+      "credentials": {
+        "apifyApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "YOUR_APIFYAPI_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "60c5e19d-45f2-4f29-a107-3c8627c5238e",
+              "leftValue": "={{ $json.postedAt }}",
+              "rightValue": "={{ $now.minus({days: 7}).toFormat('yyyy-MM-dd') }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        368,
+        0
+      ],
+      "id": "b41a6164-00f8-4e2a-85e0-c32c3471d99b",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
+          "mode": "list",
+          "cachedResultName": "Claude-n8n Job Parser List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1065431046,
+          "mode": "list",
+          "cachedResultName": "Job List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=1065431046"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "applicantsCount",
+              "displayName": "applicantsCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "applyUrl",
+              "displayName": "applyUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyAddress/addressCountry",
+              "displayName": "companyAddress/addressCountry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyAddress/addressLocality",
+              "displayName": "companyAddress/addressLocality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyAddress/addressRegion",
+              "displayName": "companyAddress/addressRegion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyAddress/postalCode",
+              "displayName": "companyAddress/postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyAddress/streetAddress",
+              "displayName": "companyAddress/streetAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyAddress/type",
+              "displayName": "companyAddress/type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyDescription",
+              "displayName": "companyDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyEmployeesCount",
+              "displayName": "companyEmployeesCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyLinkedinUrl",
+              "displayName": "companyLinkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyLogo",
+              "displayName": "companyLogo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyName",
+              "displayName": "companyName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companySlogan",
+              "displayName": "companySlogan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyWebsite",
+              "displayName": "companyWebsite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "descriptionHtml",
+              "displayName": "descriptionHtml",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "descriptionText",
+              "displayName": "descriptionText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "employmentType",
+              "displayName": "employmentType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "industries",
+              "displayName": "industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "inputUrl",
+              "displayName": "inputUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jobFunction",
+              "displayName": "jobFunction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jobPosterName",
+              "displayName": "jobPosterName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jobPosterPhoto",
+              "displayName": "jobPosterPhoto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jobPosterProfileUrl",
+              "displayName": "jobPosterProfileUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jobPosterTitle",
+              "displayName": "jobPosterTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "postedAt",
+              "displayName": "postedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "refId",
+              "displayName": "refId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "salary",
+              "displayName": "salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "seniorityLevel",
+              "displayName": "seniorityLevel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "trackingId",
+              "displayName": "trackingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "benefits",
+              "displayName": "benefits",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyAddress",
+              "displayName": "companyAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "af2d47c2-dc25-4b33-9c86-c929a364c7d7",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "YOUR_GOOGLESHEETSOAUTH2API_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Call the cv-fitment sub-workflow and run the cv-fitment-agentic skill on the following job.\n\nJob ID: {{ $json.id }}\nJob Title: {{ $json.title }}\nCompany: {{ $json.companyName }}\nLocation: {{ $json.location }}\nPosted: {{ $json.postedAt }}\n\nJob Description:\n{{ $json.descriptionText }}\n\n---\n# CV Fitment Assessor (Agentic) \u2014 Phase 1\n\nScope: JD analysis + fitment scoring + gate, nothing else. **No CV text is written\nhere** \u2014 that's `cv-creator-agentic` (Phase 2), a separate skill triggered only after\nthis one returns `gate_passed: true` (or `override_gate: true`).\n\nAll output is JSON \u2014 arrays of objects for tables, a boolean object for the gate. No\nmarkdown tables, no ASCII/prose report.\n\n## Step 0 \u2014 Read the Master CV\nfrom previous node output \u2014 single source of truth\nfor all experience, metrics, skills, certifications, education. Never invent or inflate\nanything not found there.\n\n## Step 1 \u2014 JD Analysis\n```json\n{\n  \"role_title\": \"\", \"seniority_level\": \"\", \"primary_responsibilities\": [\"\"],\n  \"must_have_skills\": [\"\"], \"nice_to_have_skills\": [\"\"], \"domain\": \"\",\n  \"metrics_language\": [\"\"], \"cultural_keywords\": [\"\"], \"education_requirements\": \"\",\n  \"certification_requirements\": [\"\"], \"years_experience_required\": \"\", \"team_budget_scope\": \"\"\n}\n```\nThen build the deduplicated Master Keyword List (drives all Step 2 scoring):\n```json\n[{ \"keyword\": \"\", \"type\": \"critical|preferred\" }]\n```\n\n## Step 2 \u2014 Fitment Scoring\nRead `references/fitment_rubric.md` for the 8 dimensions, their criteria, the scoring\nformula, and the band table. Score the **master CV** against it and produce:\n- `dimension_scores` \u2014 object keyed by dimension id (`d1_ats`, `d2_keyword`, ... `d8_narrative`)\n- `overall_score`, `band`\n- `keyword_match` \u2014 array per d2's `output_schema`\n- `semantic_match` \u2014 array per d3's `output_schema`\n- `gap_register` \u2014 array per the rubric file's gap register schema\n\n## Step 2B \u2014 70% Gate (mandatory, do not skip)\n```json\n{ \"gate_passed\": true, \"score\": 0, \"threshold\": 70, \"band\": \"\" }\n```\n`gate_passed = (score >= 70)`.\n\n**If `false` and the input has no `override_gate: true`:** stop here \u2014 do not proceed to\nPhase 2. Add to the output:\n```json\n{\n  \"stop_reason\": \"master_cv_below_threshold\",\n  \"options\": [\n    { \"action\": \"override_gate\", \"description\": \"Pass override_gate: true to run Phase 2 anyway\" },\n    { \"action\": \"close_gaps\", \"description\": \"Address Critical gaps in gap_register, then re-run\" },\n    { \"action\": \"explore_better_fit_roles\", \"recommended_role_types\": [\"\"] }\n  ]\n}\n```\nFor `recommended_role_types`, read `references/role_type_mapping.md` and pick the 2\u20133\nentries that best match the master CV's strengths.\n\n**If `true`, or `override_gate: true` was passed:** set `gate_overridden` accordingly.\nThis output is now ready to hand to `cv-creator-agentic` as-is.\n\n## Step 3 \u2014 Final Output (single JSON object)\n```json\n{\n  \"role_title\": \"\", \"company\": \"\",\n  \"jd_analysis\": {},\n  \"master_keyword_list\": [],\n  \"fitment\": { \"dimension_scores\": {}, \"overall_score\": 0, \"band\": \"\" },\n  \"keyword_match\": [],\n  \"semantic_match\": [],\n  \"gap_register\": [],\n  \"gate\": { \"gate_passed\": true, \"score\": 0, \"threshold\": 70, \"band\": \"\" },\n  \"gate_overridden\": false\n}\n```\nOn gate failure without override, also include `stop_reason` and `options`, and stop \u2014\ndo not attempt customization or document generation from this skill.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1776,
+        32
+      ],
+      "id": "e47087ad-07d2-4d3c-a339-88624b93e7e6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        1776,
+        256
+      ],
+      "id": "925a7a00-015e-467a-859e-8f37fd15be8a",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "YOUR_ANTHROPICAPI_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"sessionID\": \"{{ $now.toMillis() }}_{{ $json.id }}\"\n}\n",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1520,
+        32
+      ],
+      "id": "3d1dae19-679c-447e-bc4c-6115ffe49533",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "55943869-043c-483f-be08-6e5ccdf19c2a",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.gate_passed }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    },
+                    "id": "e63b71c6-57a7-45b2-976a-ca664e7fbc92"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "88d8fc55-53a4-4ed6-8b9d-18f333f68f94",
+                    "leftValue": "={{ $json.gate_passed }}",
+                    "rightValue": false,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2192,
+        32
+      ],
+      "id": "585c81cb-f975-4a02-8f5e-64be6a9557aa",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2500\u2500 1. Agent output \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst output = $input.item.json.output ?? '';\n\n// \u2500\u2500 2. Parse fitment \u2014 find every ```json block, take the LAST one \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n// Agent emits reasoning + plain ``` file-path block first, then the JSON block.\nconst blocks = [...output.matchAll(/```json\\s*([\\s\\S]+?)\\s*```/g)];\nif (blocks.length === 0) {\n  throw new Error('No ```json block found in agent output.\\nFirst 400 chars:\\n' + output.slice(0, 400));\n}\n\nlet fitment;\ntry {\n  fitment = JSON.parse(blocks[blocks.length - 1][1]);\n} catch (e) {\n  throw new Error('Last ```json block failed to parse: ' + e.message);\n}\n\nif (!fitment || !fitment.gate) {\n  throw new Error('Parsed object is missing required \"gate\" key \u2014 wrong block selected?');\n}\n\n// \u2500\u2500 3. Typed fitment fields \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst gate       = fitment.gate    ?? {};\nconst fitmentObj = fitment.fitment ?? {};\n\nconst gate_passed     = Boolean(gate.gate_passed);\nconst fitment_score   = Number(gate.score     ?? 0);\nconst threshold       = Number(gate.threshold ?? 70);\nconst gate_overridden = Boolean(fitment.gate_overridden);\nconst fitment_band    = String(fitmentObj.band ?? gate.band ?? '');\n\n// \u2500\u2500 4. Preserve ALL upstream job fields from Edit Fields \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst jobFields = { ...$('Edit Fields').item.json };\n// Remove keys that shadow n8n's item wrapper or are no longer needed downstream\ndelete jobFields.json;    // prevents inner 'json' key colliding with item wrapper\ndelete jobFields.binary;  // n8n binary ref \u2014 not serialisable here\ndelete jobFields.sessionID;\n\n// \u2500\u2500 5. Return \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nreturn [{\n  json: {\n    // Switch routes on this\n    gate_passed,          // boolean\n    fitment_score,        // number\n    fitment_band,         // string\n    threshold,            // number\n    gate_overridden,      // boolean\n\n    // Fitment detail (objects / arrays \u2014 safe as json values)\n    dimension_scores: fitmentObj.dimension_scores ?? {},\n    gap_register:     Array.isArray(fitment.gap_register)    ? fitment.gap_register    : [],\n    keyword_match:    Array.isArray(fitment.keyword_match)   ? fitment.keyword_match   : [],\n    semantic_match:   Array.isArray(fitment.semantic_match)  ? fitment.semantic_match  : [],\n\n    // Full Phase 1 payload string \u2014 passed as-is to cv-creator-agentic\n    payload_json: JSON.stringify(fitment),\n\n    // All original job fields (id, title, companyName, link, postedAt, \u2026)\n    ...jobFields,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2048,
+        32
+      ],
+      "id": "c6b36a01-35c8-4857-89b1-a1baaf6bf622",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Separate Apify items from Sheet rows using the _src marker added by Mark Sheet Source\nconst all = $input.all();\nconst sheetRows  = all.filter(i => i.json._src === 'sheet');\nconst apifyItems = all.filter(i => i.json._src !== 'sheet');\n\n// IDs that already have gate_passed scored from a previous run\nconst processedIds = new Set(\n  sheetRows\n    .filter(r => r.json.gate_passed !== undefined && r.json.gate_passed !== null && r.json.gate_passed !== '')\n    .map(r => String(r.json.id))\n);\n\n// Return only Apify items whose id has never been scored\nreturn apifyItems\n  .filter(item => !processedIds.has(String(item.json.id)))\n  .map(item => ({ json: item.json }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "id": "dce968c5-98ac-4cef-8f0b-9c3e590bd615",
+      "name": "Filter Unprocessed Jobs"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        608,
+        0
+      ],
+      "id": "31297991-378d-47e5-a10c-eb001bc509ae",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"_src\": \"sheet\"\n}\n",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        368,
+        240
+      ],
+      "id": "55aa69fa-a0a3-484c-9c10-c2765a163282",
+      "name": "Mark Sheet Source"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1065431046,
+          "mode": "list",
+          "cachedResultName": "Job List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=1065431046"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        240
+      ],
+      "id": "502337fe-857b-409a-b43f-312ac977579f",
+      "name": "Read All Jobs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "YOUR_GOOGLESHEETSOAUTH2API_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
+          "mode": "list",
+          "cachedResultName": "Claude-n8n Job Parser List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1065431046,
+          "mode": "list",
+          "cachedResultName": "Job List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=1065431046"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "applicantsCount",
+              "displayName": "applicantsCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "applyUrl",
+              "displayName": "applyUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/addressCountry",
+              "displayName": "companyAddress/addressCountry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/addressLocality",
+              "displayName": "companyAddress/addressLocality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/addressRegion",
+              "displayName": "companyAddress/addressRegion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/postalCode",
+              "displayName": "companyAddress/postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/streetAddress",
+              "displayName": "companyAddress/streetAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/type",
+              "displayName": "companyAddress/type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyDescription",
+              "displayName": "companyDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyEmployeesCount",
+              "displayName": "companyEmployeesCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyLinkedinUrl",
+              "displayName": "companyLinkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyLogo",
+              "displayName": "companyLogo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyName",
+              "displayName": "companyName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companySlogan",
+              "displayName": "companySlogan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyWebsite",
+              "displayName": "companyWebsite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descriptionHtml",
+              "displayName": "descriptionHtml",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descriptionText",
+              "displayName": "descriptionText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "employmentType",
+              "displayName": "employmentType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "industries",
+              "displayName": "industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "inputUrl",
+              "displayName": "inputUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobFunction",
+              "displayName": "jobFunction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobPosterName",
+              "displayName": "jobPosterName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobPosterPhoto",
+              "displayName": "jobPosterPhoto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobPosterProfileUrl",
+              "displayName": "jobPosterProfileUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobPosterTitle",
+              "displayName": "jobPosterTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "postedAt",
+              "displayName": "postedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "refId",
+              "displayName": "refId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "salary",
+              "displayName": "salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "seniorityLevel",
+              "displayName": "seniorityLevel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trackingId",
+              "displayName": "trackingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "benefits",
+              "displayName": "benefits",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress",
+              "displayName": "companyAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2464,
+        128
+      ],
+      "id": "5dcc0025-9f33-4547-b6ea-16be0b2499bc",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "YOUR_GOOGLESHEETSOAUTH2API_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Run the cv-creator-agentic skill **Step A only** (do NOT proceed to Step B or document generation).\n\nJob ID: {{ $json.id }}\nJob Title: {{ $json.title }}\nCompany: {{ $json.companyName }}\n\nPhase 1 Fitment JSON (full output from cv-fitment-agentic):\n{{ $json.payload_json }}\n\n---\n# CV Creator (Agentic) \u2014 Phase 2\n\nRequires Phase 1 output (`cv-fitment-agentic`) with `gate_passed: true` or\n`gate_overridden: true` in the input. If neither is present, stop and ask for Phase 1\noutput \u2014 do not invent a JD analysis or fitment score from scratch.\n\nTwo internal steps \u2014 only Step A runs unless explicitly told otherwise:\n- **Step A (default):** customize + rescore + HWS -> JSON, no files written.\n- **Step B (only if input has `\"action\": \"generate_document\"`):** build .docx/.pdf from a\n  supplied `customized_cv` object.\n\n## Step 0 \u2014 Read the Master CV\n`/mnt/skills/user/cv-creator-agentic/references/master_cv.md` \u2014 never invent details\noutside it.\n\n## Step 1 \u2014 Customize\nRead `references/writing_standards.md` in full before writing any bullet \u2014 it has the\nhard rules, bullet format, banned vocabulary, jargon reduction, and canonical job titles.\nDrive customization off the `gap_register` and `jd_analysis` from Phase 1's output.\n\n```json\n{\n  \"professional_summary\": \"\",\n  \"core_competencies\": [\"\"],\n  \"experience\": [{ \"employer\": \"\", \"title\": \"\", \"location\": \"\", \"dates\": \"\", \"bullets\": [\"\"] }],\n  \"education\": [{ \"degree\": \"\", \"institution\": \"\", \"year\": \"\" }],\n  \"certifications\": [\"\"]\n}\n```\n\n## Step 2 \u2014 Rescore\nRead `/mnt/skills/user/cv-fitment-agentic/references/fitment_rubric.md` fresh (same\nrubric Phase 1 used \u2014 don't reuse Phase 1's numbers) and score the Step 1 text against\nthe same JD and Master Keyword List. Produce `fitment_customized` in the same shape as\nPhase 1's `fitment` object.\n\n## Step 3 \u2014 Human-Written Score (HWS)\n```json\n[\n  {\"criterion\":\"Long dash avoidance (HARD STOP)\",\"max\":2,\"how\":\"2=zero em dashes; 1=one found, must fix before output; 0=N/A until fixed\"},\n  {\"criterion\":\"Vocabulary naturalness\",\"max\":2,\"how\":\"2=no banned words; 1=1-2; 0=3+\"},\n  {\"criterion\":\"Opener variety\",\"max\":1,\"how\":\"1=3+ non-verb openers; 0=fewer\"},\n  {\"criterion\":\"Metric naturalness\",\"max\":1,\"how\":\"1=natural phrasing; 0=robotic\"},\n  {\"criterion\":\"Bullet length variation\",\"max\":1,\"how\":\"1=clear variation; 0=uniform\"},\n  {\"criterion\":\"Structural pattern variety\",\"max\":1,\"how\":\"1=patterns broken; 0=repetitive\"},\n  {\"criterion\":\"Overall voice\",\"max\":2,\"how\":\"2=convincingly human; 1=partial; 0=AI-generated\"}\n]\n```\n`hws = sum(points)/10`. Bands: 9-10 indistinguishable, 7-8 mostly natural, 5-6 needs\nanother pass, 0-4 major rewrite.\n\n## Step 4 \u2014 Output (Step A result, single JSON object)\n```json\n{\n  \"role_title\": \"\", \"company\": \"\",\n  \"fitment_customized\": { \"dimension_scores\": {}, \"overall_score\": 0, \"band\": \"\" },\n  \"hws\": { \"score\": 0, \"band\": \"\" },\n  \"customization_summary\": {\n    \"positioning_angle\": \"\", \"keywords_added\": [\"\"], \"roles_elevated\": [\"\"], \"residual_gaps\": [\"\"]\n  },\n  \"customized_cv\": {}\n}\n```\nStop here unless the current call is Step B \u2014 do not proceed to document generation.\n\n## Step B \u2014 Document Generation\nOnly reached if the current input includes `\"action\": \"generate_document\"` alongside a\n`customized_cv` object. Read `references/docgen.md` for page setup, typography, the\npipe-row helper code, and the build commands \u2014 do not open that file otherwise, it's not\nneeded for Step A.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        2768,
+        16
+      ],
+      "id": "720d0abe-07fb-4935-9cd8-64c4873a121a",
+      "name": "AI Agent \u2014 cv-creator Step A"
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2500\u2500 Parse cv-creator-agentic Step A output \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst output = $input.item.json.output ?? '';\n\nconst blocks = [...output.matchAll(/```json\\s*([\\s\\S]+?)\\s*```/g)];\nif (blocks.length === 0) {\n  throw new Error('No ```json block in cv-creator output.\\nFirst 400 chars:\\n' + output.slice(0, 400));\n}\n\nlet cvResult;\ntry {\n  cvResult = JSON.parse(blocks[blocks.length - 1][1]);\n} catch (e) {\n  throw new Error('Failed to parse CV JSON: ' + e.message);\n}\n\nif (!cvResult.customized_cv) {\n  throw new Error('Parsed object missing \"customized_cv\" key.');\n}\n\nconst trigger = $('Switch').item.json;\nconst roleTitle = String(cvResult.role_title ?? trigger.title ?? '');\nconst company   = String(cvResult.company   ?? trigger.companyName ?? '');\nconst hws       = cvResult.hws ?? {};\nconst fitCust   = cvResult.fitment_customized ?? {};\n\nreturn [{\n  json: {\n    // CV content\n    customized_cv: cvResult.customized_cv,\n    payload_cv_json: JSON.stringify(cvResult),\n\n    // Typed quality signals\n    hws_score:              Number(hws.score ?? 0),\n    hws_band:               String(hws.band  ?? ''),\n    fitment_score_customized: Number(fitCust.overall_score ?? 0),\n    fitment_band_customized:  String(fitCust.band ?? ''),\n\n    // Identity\n    role_title:   roleTitle,\n    company,\n\n    // Preserve all trigger fields (id, fitment_score, payload_json, etc.)\n    ...trigger,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3056,
+        16
+      ],
+      "id": "f38b9370-3ba8-485d-b6dc-803f36df8913",
+      "name": "Parse CV Output"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "claude-sonnet-4-6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        2784,
+        304
+      ],
+      "id": "c746b9a7-d09e-4f41-89d2-e502f5907af6",
+      "name": "Anthropic Chat Model1",
+      "credentials": {
+        "anthropicApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "YOUR_ANTHROPICAPI_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "command": "=cat > {{ $json.input_file }} << 'PAYLOAD_EOF'\n{{ $json.payload_json_str }}\nPAYLOAD_EOF\nnode /data/n8n-scripts/docx_builder.js < {{ $json.input_file }}\nrm -f {{ $json.input_file }}"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        3520,
+        16
+      ],
+      "id": "4093e546-12e5-4c91-9348-47dc1f69859f",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code Node A \u2014 pure JS, no imports, no fs\nconst payload = $input.item.json;\nconst inputFile = `/tmp/cv_input_${$execution.id}.json`;\n\nreturn {\n  json: {\n    ...payload,\n    input_file: inputFile,\n    payload_json_str: JSON.stringify(payload),\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3264,
+        16
+      ],
+      "id": "8775099d-a745-4628-8443-5f036454c7df",
+      "name": "Write file"
+    },
+    {
+      "parameters": {
+        "description": "Call this workflow to fetch the cv-fitment agentic skill along with reference files and use it for assessing fitment with job description",
+        "workflowId": {
+          "__rl": true,
+          "value": "OhmPUI0gArDr6qm6",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/OhmPUI0gArDr6qm6",
+          "cachedResultName": "CV-Creator Agentic Sub-Workflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "Job Search Automation Workflow - Main"
+          ],
+          "schema": [
+            {
+              "id": "Job Search Automation Workflow - Main",
+              "displayName": "Job Search Automation Workflow - Main",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1936,
+        240
+      ],
+      "id": "5b5a90aa-aaef-4e47-b5e4-af4aaca06c3c",
+      "name": "CV Fitment Agentic Sub-Workflow"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "OhmPUI0gArDr6qm6",
+          "mode": "list",
+          "cachedResultName": "My Sub-Workflow 1",
+          "cachedResultUrl": "/workflow/OhmPUI0gArDr6qm6"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2928,
+        224
+      ],
+      "id": "81f2e998-7a26-4479-ac61-25a5b9c44038",
+      "name": "Call n8n Workflow Tool"
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = JSON.parse($input.item.json.stdout);\nconst buffer = Buffer.from(result.data, 'base64');\n\n// Pull the original CV data through from Code Node A (rename to match your actual node name)\nconst prevItem = $('Write file').item.json;\n\nreturn {\n  json: {\n    ...prevItem,\n    fileName: result.fileName,\n    cv_path: `/mnt/output/cvs/${result.fileName}`,\n    processed_at: new Date().toISOString(),\n  },\n  binary: {\n    data: {\n      data: buffer.toString('base64'),\n      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',\n      fileName: result.fileName,\n    }\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3856,
+        320
+      ],
+      "id": "439d3431-78df-449f-be8b-366a1485c8ed",
+      "name": "Create CV Docx File"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        4160,
+        320
+      ],
+      "id": "360b2ee5-2e37-4279-8c57-e20a98cc698d",
+      "name": "Upload a file",
+      "webhookId": "62d91be2-8783-44e4-94ae-ceb658e737f9",
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "YOUR_SLACKAPI_CREDENTIAL"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor and get dataset",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read All Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor and get dataset": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Unprocessed Jobs": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Filter Unprocessed Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Sheet Source": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Read All Jobs": {
+      "main": [
+        [
+          {
+            "node": "Mark Sheet Source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "AI Agent \u2014 cv-creator Step A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent \u2014 cv-creator Step A": {
+      "main": [
+        [
+          {
+            "node": "Parse CV Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse CV Output": {
+      "main": [
+        [
+          {
+            "node": "Write file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent \u2014 cv-creator Step A",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Create CV Docx File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write file": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CV Fitment Agentic Sub-Workflow": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call n8n Workflow Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent \u2014 cv-creator Step A",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create CV Docx File": {
+      "main": [
+        [
+          {
+            "node": "Upload a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a file": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a191434bf86663530c819b6f500c74677f59141dc3ebeaa8b224043990338366"
+  },
+  "nodeGroups": [],
+  "id": "gh9Vqbg03dUbfIdD",
+  "tags": []
+}
