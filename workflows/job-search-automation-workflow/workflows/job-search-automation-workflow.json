@@ -2,17 +2,6 @@
   "name": "Job Search Automation Workflow - Main",
   "nodes": [
     {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        0,
-        0
-      ],
-      "id": "c48c15f8-08f4-4b07-b12a-f3ddb3a567cc",
-      "name": "When clicking \u2018Execute workflow\u2019"
-    },
-    {
       "parameters": {
         "operation": "Run actor and get dataset",
         "actorId": {
@@ -22,7 +11,7 @@
           "cachedResultName": "Linkedin Jobs Scraper (curious_coder/linkedin-jobs-scraper)",
           "cachedResultUrl": "https://console.apify.com/actors/hKByXkMQaC5Qt9UMN/input"
         },
-        "customBody": "{\n  \"count\": 50,\n  \"scrapeCompany\": true,\n  \"splitByLocation\": false,\n  \"urls\": [\n    \"https://www.linkedin.com/jobs/search?keywords=program%20manager%20OR%20program%20director%20OR%20strategy%20OR%20project%20manager%20OR%20Sales%20Operations%20OR%20RevOps&location=Bengaluru\"\n  ]\n}",
+        "customBody": "{\n  \"count\": 50,\n  \"scrapeCompany\": true,\n  \"splitByLocation\": false,\n  \"urls\": [\n    \"https://www.linkedin.com/jobs/search?keywords=program%20manager%20OR%20program%20director%20OR%20strategy%20OR%20project%20manager%20OR%20Sales%20Operations%20OR%20RevOps%20OR%20AI%20Transformation%20OR%20AI%20Implementation%20OR%20Business%20Transformation&location=Bengaluru\"\n  ]\n}",
         "timeout": {},
         "memory": 512
       },
@@ -36,8 +25,8 @@
       "name": "Run an Actor and get dataset",
       "credentials": {
         "apifyApi": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
-          "name": "YOUR_APIFYAPI_CREDENTIAL"
+          "id": "JQVLEYhpBByk8jCU",
+          "name": "Apify account"
         }
       }
     },
@@ -59,6 +48,15 @@
                 "type": "dateTime",
                 "operation": "after"
               }
+            },
+            {
+              "id": "f82d773b-9588-4a3f-b09f-7ac8ac5d7924",
+              "leftValue": "={{ $json.seniorityLevel }}",
+              "rightValue": "Entry level",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
             }
           ],
           "combinator": "and"
@@ -76,413 +74,8 @@
     },
     {
       "parameters": {
-        "operation": "appendOrUpdate",
-        "documentId": {
-          "__rl": true,
-          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
-          "mode": "list",
-          "cachedResultName": "Claude-n8n Job Parser List",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
-        },
-        "sheetName": {
-          "__rl": true,
-          "value": 1065431046,
-          "mode": "list",
-          "cachedResultName": "Job List",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=1065431046"
-        },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [
-            "id"
-          ],
-          "schema": [
-            {
-              "id": "applicantsCount",
-              "displayName": "applicantsCount",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "applyUrl",
-              "displayName": "applyUrl",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyAddress/addressCountry",
-              "displayName": "companyAddress/addressCountry",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyAddress/addressLocality",
-              "displayName": "companyAddress/addressLocality",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyAddress/addressRegion",
-              "displayName": "companyAddress/addressRegion",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyAddress/postalCode",
-              "displayName": "companyAddress/postalCode",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyAddress/streetAddress",
-              "displayName": "companyAddress/streetAddress",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyAddress/type",
-              "displayName": "companyAddress/type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyDescription",
-              "displayName": "companyDescription",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyEmployeesCount",
-              "displayName": "companyEmployeesCount",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyLinkedinUrl",
-              "displayName": "companyLinkedinUrl",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyLogo",
-              "displayName": "companyLogo",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyName",
-              "displayName": "companyName",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companySlogan",
-              "displayName": "companySlogan",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyWebsite",
-              "displayName": "companyWebsite",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "descriptionHtml",
-              "displayName": "descriptionHtml",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "descriptionText",
-              "displayName": "descriptionText",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "employmentType",
-              "displayName": "employmentType",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "id",
-              "displayName": "id",
-              "required": false,
-              "defaultMatch": true,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "industries",
-              "displayName": "industries",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "inputUrl",
-              "displayName": "inputUrl",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "jobFunction",
-              "displayName": "jobFunction",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "jobPosterName",
-              "displayName": "jobPosterName",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "jobPosterPhoto",
-              "displayName": "jobPosterPhoto",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "jobPosterProfileUrl",
-              "displayName": "jobPosterProfileUrl",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "jobPosterTitle",
-              "displayName": "jobPosterTitle",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "link",
-              "displayName": "link",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "location",
-              "displayName": "location",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "postedAt",
-              "displayName": "postedAt",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "refId",
-              "displayName": "refId",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "salary",
-              "displayName": "salary",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "seniorityLevel",
-              "displayName": "seniorityLevel",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "title",
-              "displayName": "title",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "trackingId",
-              "displayName": "trackingId",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "benefits",
-              "displayName": "benefits",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "companyAddress",
-              "displayName": "companyAddress",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            }
-          ],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": false
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        1024,
-        0
-      ],
-      "id": "af2d47c2-dc25-4b33-9c86-c929a364c7d7",
-      "name": "Append or update row in sheet",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
-          "name": "YOUR_GOOGLESHEETSOAUTH2API_CREDENTIAL"
-        }
-      }
-    },
-    {
-      "parameters": {
         "promptType": "define",
-        "text": "=Call the cv-fitment sub-workflow and run the cv-fitment-agentic skill on the following job.\n\nJob ID: {{ $json.id }}\nJob Title: {{ $json.title }}\nCompany: {{ $json.companyName }}\nLocation: {{ $json.location }}\nPosted: {{ $json.postedAt }}\n\nJob Description:\n{{ $json.descriptionText }}\n\n---\n# CV Fitment Assessor (Agentic) \u2014 Phase 1\n\nScope: JD analysis + fitment scoring + gate, nothing else. **No CV text is written\nhere** \u2014 that's `cv-creator-agentic` (Phase 2), a separate skill triggered only after\nthis one returns `gate_passed: true` (or `override_gate: true`).\n\nAll output is JSON \u2014 arrays of objects for tables, a boolean object for the gate. No\nmarkdown tables, no ASCII/prose report.\n\n## Step 0 \u2014 Read the Master CV\nfrom previous node output \u2014 single source of truth\nfor all experience, metrics, skills, certifications, education. Never invent or inflate\nanything not found there.\n\n## Step 1 \u2014 JD Analysis\n```json\n{\n  \"role_title\": \"\", \"seniority_level\": \"\", \"primary_responsibilities\": [\"\"],\n  \"must_have_skills\": [\"\"], \"nice_to_have_skills\": [\"\"], \"domain\": \"\",\n  \"metrics_language\": [\"\"], \"cultural_keywords\": [\"\"], \"education_requirements\": \"\",\n  \"certification_requirements\": [\"\"], \"years_experience_required\": \"\", \"team_budget_scope\": \"\"\n}\n```\nThen build the deduplicated Master Keyword List (drives all Step 2 scoring):\n```json\n[{ \"keyword\": \"\", \"type\": \"critical|preferred\" }]\n```\n\n## Step 2 \u2014 Fitment Scoring\nRead `references/fitment_rubric.md` for the 8 dimensions, their criteria, the scoring\nformula, and the band table. Score the **master CV** against it and produce:\n- `dimension_scores` \u2014 object keyed by dimension id (`d1_ats`, `d2_keyword`, ... `d8_narrative`)\n- `overall_score`, `band`\n- `keyword_match` \u2014 array per d2's `output_schema`\n- `semantic_match` \u2014 array per d3's `output_schema`\n- `gap_register` \u2014 array per the rubric file's gap register schema\n\n## Step 2B \u2014 70% Gate (mandatory, do not skip)\n```json\n{ \"gate_passed\": true, \"score\": 0, \"threshold\": 70, \"band\": \"\" }\n```\n`gate_passed = (score >= 70)`.\n\n**If `false` and the input has no `override_gate: true`:** stop here \u2014 do not proceed to\nPhase 2. Add to the output:\n```json\n{\n  \"stop_reason\": \"master_cv_below_threshold\",\n  \"options\": [\n    { \"action\": \"override_gate\", \"description\": \"Pass override_gate: true to run Phase 2 anyway\" },\n    { \"action\": \"close_gaps\", \"description\": \"Address Critical gaps in gap_register, then re-run\" },\n    { \"action\": \"explore_better_fit_roles\", \"recommended_role_types\": [\"\"] }\n  ]\n}\n```\nFor `recommended_role_types`, read `references/role_type_mapping.md` and pick the 2\u20133\nentries that best match the master CV's strengths.\n\n**If `true`, or `override_gate: true` was passed:** set `gate_overridden` accordingly.\nThis output is now ready to hand to `cv-creator-agentic` as-is.\n\n## Step 3 \u2014 Final Output (single JSON object)\n```json\n{\n  \"role_title\": \"\", \"company\": \"\",\n  \"jd_analysis\": {},\n  \"master_keyword_list\": [],\n  \"fitment\": { \"dimension_scores\": {}, \"overall_score\": 0, \"band\": \"\" },\n  \"keyword_match\": [],\n  \"semantic_match\": [],\n  \"gap_register\": [],\n  \"gate\": { \"gate_passed\": true, \"score\": 0, \"threshold\": 70, \"band\": \"\" },\n  \"gate_overridden\": false\n}\n```\nOn gate failure without override, also include `stop_reason` and `options`, and stop \u2014\ndo not attempt customization or document generation from this skill.",
+        "text": "=Call the cv-fitment sub-workflow and run the cv-fitment-agentic skill on the following job.\n\nJob ID: {{ $json.id }}\nJob Title: {{ $json.title }}\nCompany: {{ $json.companyName }}\nLocation: {{ $json.location }}\nPosted: {{ $json.postedAt }}\n\nJob Description:\n{{ $json.descriptionText }}\n\n---\n# CV Fitment Assessor (Agentic) — Phase 1\n\nScope: JD analysis + fitment scoring + gate, nothing else. **No CV text is written\nhere** — that's `cv-creator-agentic` (Phase 2), a separate skill triggered only after\nthis one returns `gate_passed: true` (or `override_gate: true`).\n\nAll output is JSON — arrays of objects for tables, a boolean object for the gate. No\nmarkdown tables, no ASCII/prose report.\n\n## Step 0 — Read the Master CV\nfrom previous node output — single source of truth\nfor all experience, metrics, skills, certifications, education. Never invent or inflate\nanything not found there.\n\n## Step 1 — JD Analysis\n```json\n{\n  \"role_title\": \"\", \"seniority_level\": \"\", \"primary_responsibilities\": [\"\"],\n  \"must_have_skills\": [\"\"], \"nice_to_have_skills\": [\"\"], \"domain\": \"\",\n  \"metrics_language\": [\"\"], \"cultural_keywords\": [\"\"], \"education_requirements\": \"\",\n  \"certification_requirements\": [\"\"], \"years_experience_required\": \"\", \"team_budget_scope\": \"\"\n}\n```\nThen build the deduplicated Master Keyword List (drives all Step 2 scoring):\n```json\n[{ \"keyword\": \"\", \"type\": \"critical|preferred\" }]\n```\n\n## Step 2 — Fitment Scoring\nRead `references/fitment_rubric.md` for the 8 dimensions, their criteria, the scoring\nformula, and the band table. Score the **master CV** against it and produce:\n- `dimension_scores` — object keyed by dimension id (`d1_ats`, `d2_keyword`, ... `d8_narrative`)\n- `overall_score`, `band`\n- `keyword_match` — array per d2's `output_schema`\n- `semantic_match` — array per d3's `output_schema`\n- `gap_register` — array per the rubric file's gap register schema\n\n## Step 2B — 70% Gate (mandatory, do not skip)\n```json\n{ \"gate_passed\": true, \"score\": 0, \"threshold\": 70, \"band\": \"\" }\n```\n`gate_passed = (score >= 70)`.\n\n**If `false` and the input has no `override_gate: true`:** stop here — do not proceed to\nPhase 2. Add to the output:\n```json\n{\n  \"stop_reason\": \"master_cv_below_threshold\",\n  \"options\": [\n    { \"action\": \"override_gate\", \"description\": \"Pass override_gate: true to run Phase 2 anyway\" },\n    { \"action\": \"close_gaps\", \"description\": \"Address Critical gaps in gap_register, then re-run\" },\n    { \"action\": \"explore_better_fit_roles\", \"recommended_role_types\": [\"\"] }\n  ]\n}\n```\nFor `recommended_role_types`, read `references/role_type_mapping.md` and pick the 2–3\nentries that best match the master CV's strengths.\n\n**If `true`, or `override_gate: true` was passed:** set `gate_overridden` accordingly.\nThis output is now ready to hand to `cv-creator-agentic` as-is.\n\n## Step 3 — Final Output (single JSON object)\n```json\n{\n  \"role_title\": \"\", \"company\": \"\",\n  \"jd_analysis\": {},\n  \"master_keyword_list\": [],\n  \"fitment\": { \"dimension_scores\": {}, \"overall_score\": 0, \"band\": \"\" },\n  \"keyword_match\": [],\n  \"semantic_match\": [],\n  \"gap_register\": [],\n  \"gate\": { \"gate_passed\": true, \"score\": 0, \"threshold\": 70, \"band\": \"\" },\n  \"gate_overridden\": false\n}\n```\nOn gate failure without override, also include `stop_reason` and `options`, and stop —\ndo not attempt customization or document generation from this skill.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -514,8 +107,8 @@
       "name": "Anthropic Chat Model",
       "credentials": {
         "anthropicApi": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
-          "name": "YOUR_ANTHROPICAPI_CREDENTIAL"
+          "id": "V6GGhbZDdlXdq93M",
+          "name": "Anthropic account"
         }
       }
     },
@@ -534,19 +127,6 @@
       ],
       "id": "3d1dae19-679c-447e-bc4c-6115ffe49533",
       "name": "Edit Fields"
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "type": "n8n-nodes-base.splitInBatches",
-      "typeVersion": 3,
-      "position": [
-        1248,
-        0
-      ],
-      "id": "55943869-043c-483f-be08-6e5ccdf19c2a",
-      "name": "Loop Over Items"
     },
     {
       "parameters": {
@@ -611,7 +191,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// \u2500\u2500 1. Agent output \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst output = $input.item.json.output ?? '';\n\n// \u2500\u2500 2. Parse fitment \u2014 find every ```json block, take the LAST one \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n// Agent emits reasoning + plain ``` file-path block first, then the JSON block.\nconst blocks = [...output.matchAll(/```json\\s*([\\s\\S]+?)\\s*```/g)];\nif (blocks.length === 0) {\n  throw new Error('No ```json block found in agent output.\\nFirst 400 chars:\\n' + output.slice(0, 400));\n}\n\nlet fitment;\ntry {\n  fitment = JSON.parse(blocks[blocks.length - 1][1]);\n} catch (e) {\n  throw new Error('Last ```json block failed to parse: ' + e.message);\n}\n\nif (!fitment || !fitment.gate) {\n  throw new Error('Parsed object is missing required \"gate\" key \u2014 wrong block selected?');\n}\n\n// \u2500\u2500 3. Typed fitment fields \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst gate       = fitment.gate    ?? {};\nconst fitmentObj = fitment.fitment ?? {};\n\nconst gate_passed     = Boolean(gate.gate_passed);\nconst fitment_score   = Number(gate.score     ?? 0);\nconst threshold       = Number(gate.threshold ?? 70);\nconst gate_overridden = Boolean(fitment.gate_overridden);\nconst fitment_band    = String(fitmentObj.band ?? gate.band ?? '');\n\n// \u2500\u2500 4. Preserve ALL upstream job fields from Edit Fields \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst jobFields = { ...$('Edit Fields').item.json };\n// Remove keys that shadow n8n's item wrapper or are no longer needed downstream\ndelete jobFields.json;    // prevents inner 'json' key colliding with item wrapper\ndelete jobFields.binary;  // n8n binary ref \u2014 not serialisable here\ndelete jobFields.sessionID;\n\n// \u2500\u2500 5. Return \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nreturn [{\n  json: {\n    // Switch routes on this\n    gate_passed,          // boolean\n    fitment_score,        // number\n    fitment_band,         // string\n    threshold,            // number\n    gate_overridden,      // boolean\n\n    // Fitment detail (objects / arrays \u2014 safe as json values)\n    dimension_scores: fitmentObj.dimension_scores ?? {},\n    gap_register:     Array.isArray(fitment.gap_register)    ? fitment.gap_register    : [],\n    keyword_match:    Array.isArray(fitment.keyword_match)   ? fitment.keyword_match   : [],\n    semantic_match:   Array.isArray(fitment.semantic_match)  ? fitment.semantic_match  : [],\n\n    // Full Phase 1 payload string \u2014 passed as-is to cv-creator-agentic\n    payload_json: JSON.stringify(fitment),\n\n    // All original job fields (id, title, companyName, link, postedAt, \u2026)\n    ...jobFields,\n  }\n}];"
+        "jsCode": "// ── 1. Agent output ───────────────────────────────────────────────────────────\nconst output = $input.item.json.output ?? '';\n\n// ── 2. Parse fitment — find every ```json block, take the LAST one ────────────\n// Agent emits reasoning + plain ``` file-path block first, then the JSON block.\nconst blocks = [...output.matchAll(/```json\\s*([\\s\\S]+?)\\s*```/g)];\nif (blocks.length === 0) {\n  throw new Error('No ```json block found in agent output.\\nFirst 400 chars:\\n' + output.slice(0, 400));\n}\n\nlet fitment;\ntry {\n  fitment = JSON.parse(blocks[blocks.length - 1][1]);\n} catch (e) {\n  throw new Error('Last ```json block failed to parse: ' + e.message);\n}\n\nif (!fitment || !fitment.gate) {\n  throw new Error('Parsed object is missing required \"gate\" key — wrong block selected?');\n}\n\n// ── 3. Typed fitment fields ───────────────────────────────────────────────────\nconst gate       = fitment.gate    ?? {};\nconst fitmentObj = fitment.fitment ?? {};\n\nconst gate_passed     = Boolean(gate.gate_passed);\nconst fitment_score   = Number(gate.score     ?? 0);\nconst threshold       = Number(gate.threshold ?? 70);\nconst gate_overridden = Boolean(fitment.gate_overridden);\nconst fitment_band    = String(fitmentObj.band ?? gate.band ?? '');\n\n// ── 4. Preserve ALL upstream job fields from Edit Fields ──────────────────────\nconst jobFields = { ...$('Edit Fields').item.json };\n// Remove keys that shadow n8n's item wrapper or are no longer needed downstream\ndelete jobFields.json;    // prevents inner 'json' key colliding with item wrapper\ndelete jobFields.binary;  // n8n binary ref — not serialisable here\ndelete jobFields.sessionID;\n\n// ── 5. Return ──────────────────────────────────────────────────────────────────\nreturn [{\n  json: {\n    // Switch routes on this\n    gate_passed,          // boolean\n    fitment_score,        // number\n    fitment_band,         // string\n    threshold,            // number\n    gate_overridden,      // boolean\n\n    // Fitment detail (objects / arrays — safe as json values)\n    dimension_scores: fitmentObj.dimension_scores ?? {},\n    gap_register:     Array.isArray(fitment.gap_register)    ? fitment.gap_register    : [],\n    keyword_match:    Array.isArray(fitment.keyword_match)   ? fitment.keyword_match   : [],\n    semantic_match:   Array.isArray(fitment.semantic_match)  ? fitment.semantic_match  : [],\n\n    // Full Phase 1 payload string — passed as-is to cv-creator-agentic\n    payload_json: JSON.stringify(fitment),\n\n    // All original job fields (id, title, companyName, link, postedAt, …)\n    ...jobFields,\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -666,15 +246,17 @@
       "parameters": {
         "documentId": {
           "__rl": true,
+          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
           "mode": "list",
-          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM"
+          "cachedResultName": "Claude-n8n Job Parser List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
-          "value": 1065431046,
+          "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Job List",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=1065431046"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=0"
         },
         "options": {}
       },
@@ -688,396 +270,15 @@
       "name": "Read All Jobs",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
-          "name": "YOUR_GOOGLESHEETSOAUTH2API_CREDENTIAL"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "operation": "update",
-        "documentId": {
-          "__rl": true,
-          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
-          "mode": "list",
-          "cachedResultName": "Claude-n8n Job Parser List",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
-        },
-        "sheetName": {
-          "__rl": true,
-          "value": 1065431046,
-          "mode": "list",
-          "cachedResultName": "Job List",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=1065431046"
-        },
-        "columns": {
-          "mappingMode": "defineBelow",
-          "value": {},
-          "matchingColumns": [
-            "id"
-          ],
-          "schema": [
-            {
-              "id": "applicantsCount",
-              "displayName": "applicantsCount",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "applyUrl",
-              "displayName": "applyUrl",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyAddress/addressCountry",
-              "displayName": "companyAddress/addressCountry",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyAddress/addressLocality",
-              "displayName": "companyAddress/addressLocality",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyAddress/addressRegion",
-              "displayName": "companyAddress/addressRegion",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyAddress/postalCode",
-              "displayName": "companyAddress/postalCode",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyAddress/streetAddress",
-              "displayName": "companyAddress/streetAddress",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyAddress/type",
-              "displayName": "companyAddress/type",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyDescription",
-              "displayName": "companyDescription",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyEmployeesCount",
-              "displayName": "companyEmployeesCount",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyLinkedinUrl",
-              "displayName": "companyLinkedinUrl",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyLogo",
-              "displayName": "companyLogo",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyName",
-              "displayName": "companyName",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companySlogan",
-              "displayName": "companySlogan",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyWebsite",
-              "displayName": "companyWebsite",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "descriptionHtml",
-              "displayName": "descriptionHtml",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "descriptionText",
-              "displayName": "descriptionText",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "employmentType",
-              "displayName": "employmentType",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "id",
-              "displayName": "id",
-              "required": false,
-              "defaultMatch": true,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "industries",
-              "displayName": "industries",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "inputUrl",
-              "displayName": "inputUrl",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "jobFunction",
-              "displayName": "jobFunction",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "jobPosterName",
-              "displayName": "jobPosterName",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "jobPosterPhoto",
-              "displayName": "jobPosterPhoto",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "jobPosterProfileUrl",
-              "displayName": "jobPosterProfileUrl",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "jobPosterTitle",
-              "displayName": "jobPosterTitle",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "link",
-              "displayName": "link",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "location",
-              "displayName": "location",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "postedAt",
-              "displayName": "postedAt",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "refId",
-              "displayName": "refId",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "salary",
-              "displayName": "salary",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "seniorityLevel",
-              "displayName": "seniorityLevel",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "title",
-              "displayName": "title",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "trackingId",
-              "displayName": "trackingId",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "benefits",
-              "displayName": "benefits",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "companyAddress",
-              "displayName": "companyAddress",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            },
-            {
-              "id": "row_number",
-              "displayName": "row_number",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "number",
-              "canBeUsedToMatch": true,
-              "readOnly": true,
-              "removed": true
-            }
-          ],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": false
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        2464,
-        128
-      ],
-      "id": "5dcc0025-9f33-4547-b6ea-16be0b2499bc",
-      "name": "Update row in sheet",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
-          "name": "YOUR_GOOGLESHEETSOAUTH2API_CREDENTIAL"
+          "id": "cxrmEWyoevNmEiHe",
+          "name": "Google Sheets account"
         }
       }
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "=Run the cv-creator-agentic skill **Step A only** (do NOT proceed to Step B or document generation).\n\nJob ID: {{ $json.id }}\nJob Title: {{ $json.title }}\nCompany: {{ $json.companyName }}\n\nPhase 1 Fitment JSON (full output from cv-fitment-agentic):\n{{ $json.payload_json }}\n\n---\n# CV Creator (Agentic) \u2014 Phase 2\n\nRequires Phase 1 output (`cv-fitment-agentic`) with `gate_passed: true` or\n`gate_overridden: true` in the input. If neither is present, stop and ask for Phase 1\noutput \u2014 do not invent a JD analysis or fitment score from scratch.\n\nTwo internal steps \u2014 only Step A runs unless explicitly told otherwise:\n- **Step A (default):** customize + rescore + HWS -> JSON, no files written.\n- **Step B (only if input has `\"action\": \"generate_document\"`):** build .docx/.pdf from a\n  supplied `customized_cv` object.\n\n## Step 0 \u2014 Read the Master CV\n`/mnt/skills/user/cv-creator-agentic/references/master_cv.md` \u2014 never invent details\noutside it.\n\n## Step 1 \u2014 Customize\nRead `references/writing_standards.md` in full before writing any bullet \u2014 it has the\nhard rules, bullet format, banned vocabulary, jargon reduction, and canonical job titles.\nDrive customization off the `gap_register` and `jd_analysis` from Phase 1's output.\n\n```json\n{\n  \"professional_summary\": \"\",\n  \"core_competencies\": [\"\"],\n  \"experience\": [{ \"employer\": \"\", \"title\": \"\", \"location\": \"\", \"dates\": \"\", \"bullets\": [\"\"] }],\n  \"education\": [{ \"degree\": \"\", \"institution\": \"\", \"year\": \"\" }],\n  \"certifications\": [\"\"]\n}\n```\n\n## Step 2 \u2014 Rescore\nRead `/mnt/skills/user/cv-fitment-agentic/references/fitment_rubric.md` fresh (same\nrubric Phase 1 used \u2014 don't reuse Phase 1's numbers) and score the Step 1 text against\nthe same JD and Master Keyword List. Produce `fitment_customized` in the same shape as\nPhase 1's `fitment` object.\n\n## Step 3 \u2014 Human-Written Score (HWS)\n```json\n[\n  {\"criterion\":\"Long dash avoidance (HARD STOP)\",\"max\":2,\"how\":\"2=zero em dashes; 1=one found, must fix before output; 0=N/A until fixed\"},\n  {\"criterion\":\"Vocabulary naturalness\",\"max\":2,\"how\":\"2=no banned words; 1=1-2; 0=3+\"},\n  {\"criterion\":\"Opener variety\",\"max\":1,\"how\":\"1=3+ non-verb openers; 0=fewer\"},\n  {\"criterion\":\"Metric naturalness\",\"max\":1,\"how\":\"1=natural phrasing; 0=robotic\"},\n  {\"criterion\":\"Bullet length variation\",\"max\":1,\"how\":\"1=clear variation; 0=uniform\"},\n  {\"criterion\":\"Structural pattern variety\",\"max\":1,\"how\":\"1=patterns broken; 0=repetitive\"},\n  {\"criterion\":\"Overall voice\",\"max\":2,\"how\":\"2=convincingly human; 1=partial; 0=AI-generated\"}\n]\n```\n`hws = sum(points)/10`. Bands: 9-10 indistinguishable, 7-8 mostly natural, 5-6 needs\nanother pass, 0-4 major rewrite.\n\n## Step 4 \u2014 Output (Step A result, single JSON object)\n```json\n{\n  \"role_title\": \"\", \"company\": \"\",\n  \"fitment_customized\": { \"dimension_scores\": {}, \"overall_score\": 0, \"band\": \"\" },\n  \"hws\": { \"score\": 0, \"band\": \"\" },\n  \"customization_summary\": {\n    \"positioning_angle\": \"\", \"keywords_added\": [\"\"], \"roles_elevated\": [\"\"], \"residual_gaps\": [\"\"]\n  },\n  \"customized_cv\": {}\n}\n```\nStop here unless the current call is Step B \u2014 do not proceed to document generation.\n\n## Step B \u2014 Document Generation\nOnly reached if the current input includes `\"action\": \"generate_document\"` alongside a\n`customized_cv` object. Read `references/docgen.md` for page setup, typography, the\npipe-row helper code, and the build commands \u2014 do not open that file otherwise, it's not\nneeded for Step A.",
+        "text": "=Run the cv-creator-agentic skill **Step A only** (do NOT proceed to Step B or document generation).\n\nJob ID: {{ $json.id }}\nJob Title: {{ $json.title }}\nCompany: {{ $json.companyName }}\n\nPhase 1 Fitment JSON (full output from cv-fitment-agentic):\n{{ $json.payload_json }}\n\n---\n# CV Creator (Agentic) — Phase 2\n\nRequires Phase 1 output (`cv-fitment-agentic`) with `gate_passed: true` or\n`gate_overridden: true` in the input. If neither is present, stop and ask for Phase 1\noutput — do not invent a JD analysis or fitment score from scratch.\n\nTwo internal steps — only Step A runs unless explicitly told otherwise:\n- **Step A (default):** customize + rescore + HWS -> JSON, no files written.\n- **Step B (only if input has `\"action\": \"generate_document\"`):** build .docx/.pdf from a\n  supplied `customized_cv` object.\n\n## Step 0 — Read the Master CV\n`/mnt/skills/user/cv-creator-agentic/references/master_cv.md` — never invent details\noutside it.\n\n## Step 1 — Customize\nRead `references/writing_standards.md` in full before writing any bullet — it has the\nhard rules, bullet format, banned vocabulary, jargon reduction, and canonical job titles.\nDrive customization off the `gap_register` and `jd_analysis` from Phase 1's output.\n\n```json\n{\n  \"professional_summary\": \"\",\n  \"core_competencies\": [\"\"],\n  \"experience\": [{ \"employer\": \"\", \"title\": \"\", \"location\": \"\", \"dates\": \"\", \"bullets\": [\"\"] }],\n  \"education\": [{ \"degree\": \"\", \"institution\": \"\", \"year\": \"\" }],\n  \"certifications\": [\"\"]\n}\n```\n\n## Step 2 — Rescore\nRead `/mnt/skills/user/cv-fitment-agentic/references/fitment_rubric.md` fresh (same\nrubric Phase 1 used — don't reuse Phase 1's numbers) and score the Step 1 text against\nthe same JD and Master Keyword List. Produce `fitment_customized` in the same shape as\nPhase 1's `fitment` object.\n\n## Step 3 — Human-Written Score (HWS)\n```json\n[\n  {\"criterion\":\"Long dash avoidance (HARD STOP)\",\"max\":2,\"how\":\"2=zero em dashes; 1=one found, must fix before output; 0=N/A until fixed\"},\n  {\"criterion\":\"Vocabulary naturalness\",\"max\":2,\"how\":\"2=no banned words; 1=1-2; 0=3+\"},\n  {\"criterion\":\"Opener variety\",\"max\":1,\"how\":\"1=3+ non-verb openers; 0=fewer\"},\n  {\"criterion\":\"Metric naturalness\",\"max\":1,\"how\":\"1=natural phrasing; 0=robotic\"},\n  {\"criterion\":\"Bullet length variation\",\"max\":1,\"how\":\"1=clear variation; 0=uniform\"},\n  {\"criterion\":\"Structural pattern variety\",\"max\":1,\"how\":\"1=patterns broken; 0=repetitive\"},\n  {\"criterion\":\"Overall voice\",\"max\":2,\"how\":\"2=convincingly human; 1=partial; 0=AI-generated\"}\n]\n```\n`hws = sum(points)/10`. Bands: 9-10 indistinguishable, 7-8 mostly natural, 5-6 needs\nanother pass, 0-4 major rewrite.\n\n## Step 4 — Output (Step A result, single JSON object)\n```json\n{\n  \"role_title\": \"\", \"company\": \"\",\n  \"fitment_customized\": { \"dimension_scores\": {}, \"overall_score\": 0, \"band\": \"\" },\n  \"hws\": { \"score\": 0, \"band\": \"\" },\n  \"customization_summary\": {\n    \"positioning_angle\": \"\", \"keywords_added\": [\"\"], \"roles_elevated\": [\"\"], \"residual_gaps\": [\"\"]\n  },\n  \"customized_cv\": {}\n}\n```\nStop here unless the current call is Step B — do not proceed to document generation.\n\n## Step B — Document Generation\nOnly reached if the current input includes `\"action\": \"generate_document\"` alongside a\n`customized_cv` object. Read `references/docgen.md` for page setup, typography, the\npipe-row helper code, and the build commands — do not open that file otherwise, it's not\nneeded for Step A.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -1087,11 +288,11 @@
         16
       ],
       "id": "720d0abe-07fb-4935-9cd8-64c4873a121a",
-      "name": "AI Agent \u2014 cv-creator Step A"
+      "name": "AI Agent — cv-creator Step A"
     },
     {
       "parameters": {
-        "jsCode": "// \u2500\u2500 Parse cv-creator-agentic Step A output \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nconst output = $input.item.json.output ?? '';\n\nconst blocks = [...output.matchAll(/```json\\s*([\\s\\S]+?)\\s*```/g)];\nif (blocks.length === 0) {\n  throw new Error('No ```json block in cv-creator output.\\nFirst 400 chars:\\n' + output.slice(0, 400));\n}\n\nlet cvResult;\ntry {\n  cvResult = JSON.parse(blocks[blocks.length - 1][1]);\n} catch (e) {\n  throw new Error('Failed to parse CV JSON: ' + e.message);\n}\n\nif (!cvResult.customized_cv) {\n  throw new Error('Parsed object missing \"customized_cv\" key.');\n}\n\nconst trigger = $('Switch').item.json;\nconst roleTitle = String(cvResult.role_title ?? trigger.title ?? '');\nconst company   = String(cvResult.company   ?? trigger.companyName ?? '');\nconst hws       = cvResult.hws ?? {};\nconst fitCust   = cvResult.fitment_customized ?? {};\n\nreturn [{\n  json: {\n    // CV content\n    customized_cv: cvResult.customized_cv,\n    payload_cv_json: JSON.stringify(cvResult),\n\n    // Typed quality signals\n    hws_score:              Number(hws.score ?? 0),\n    hws_band:               String(hws.band  ?? ''),\n    fitment_score_customized: Number(fitCust.overall_score ?? 0),\n    fitment_band_customized:  String(fitCust.band ?? ''),\n\n    // Identity\n    role_title:   roleTitle,\n    company,\n\n    // Preserve all trigger fields (id, fitment_score, payload_json, etc.)\n    ...trigger,\n  }\n}];"
+        "jsCode": "// ── Parse cv-creator-agentic Step A output ────────────────────────────────────\nconst output = $input.item.json.output ?? '';\n\nconst blocks = [...output.matchAll(/```json\\s*([\\s\\S]+?)\\s*```/g)];\nif (blocks.length === 0) {\n  throw new Error('No ```json block in cv-creator output.\\nFirst 400 chars:\\n' + output.slice(0, 400));\n}\n\nlet cvResult;\ntry {\n  cvResult = JSON.parse(blocks[blocks.length - 1][1]);\n} catch (e) {\n  throw new Error('Failed to parse CV JSON: ' + e.message);\n}\n\nif (!cvResult.customized_cv) {\n  throw new Error('Parsed object missing \"customized_cv\" key.');\n}\n\nconst trigger = $('Switch').item.json;\nconst roleTitle = String(cvResult.role_title ?? trigger.title ?? '');\nconst company   = String(cvResult.company   ?? trigger.companyName ?? '');\nconst hws       = cvResult.hws ?? {};\nconst fitCust   = cvResult.fitment_customized ?? {};\n\nreturn [{\n  json: {\n    // CV content\n    customized_cv: cvResult.customized_cv,\n    payload_cv_json: JSON.stringify(cvResult),\n\n    // Typed quality signals\n    hws_score:              Number(hws.score ?? 0),\n    hws_band:               String(hws.band  ?? ''),\n    fitment_score_customized: Number(fitCust.overall_score ?? 0),\n    fitment_band_customized:  String(fitCust.band ?? ''),\n\n    // Identity\n    role_title:   roleTitle,\n    company,\n\n    // Preserve all trigger fields (id, fitment_score, payload_json, etc.)\n    ...trigger,\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1122,8 +323,8 @@
       "name": "Anthropic Chat Model1",
       "credentials": {
         "anthropicApi": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
-          "name": "YOUR_ANTHROPICAPI_CREDENTIAL"
+          "id": "V6GGhbZDdlXdq93M",
+          "name": "Anthropic account"
         }
       }
     },
@@ -1142,7 +343,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Code Node A \u2014 pure JS, no imports, no fs\nconst payload = $input.item.json;\nconst inputFile = `/tmp/cv_input_${$execution.id}.json`;\n\nreturn {\n  json: {\n    ...payload,\n    input_file: inputFile,\n    payload_json_str: JSON.stringify(payload),\n  }\n};"
+        "jsCode": "// Code Node A — pure JS, no imports, no fs\nconst payload = $input.item.json;\nconst inputFile = `/tmp/cv_input_${$execution.id}.json`;\n\nreturn {\n  json: {\n    ...payload,\n    input_file: inputFile,\n    payload_json_str: JSON.stringify(payload),\n  }\n};"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1235,44 +436,2087 @@
     },
     {
       "parameters": {
-        "resource": "file",
-        "options": {}
+        "sendTo": "tuhin073@gmail.com",
+        "subject": "=Customised CV_{{ $json.companyName }}",
+        "message": "=Here is the customised cv for {{ $json.companyName }}\n\nLink to the job:\n{{ $json.link }}",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
       },
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.5,
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
       "position": [
-        4160,
+        4064,
         320
       ],
-      "id": "360b2ee5-2e37-4279-8c57-e20a98cc698d",
-      "name": "Upload a file",
-      "webhookId": "62d91be2-8783-44e4-94ae-ceb658e737f9",
+      "id": "42f94815-e3c5-4393-9f15-84a7f811a3e3",
+      "name": "Send a message",
+      "webhookId": "f0db1b1c-a280-4f4c-b140-e8358b8675bf",
       "credentials": {
-        "slackApi": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
-          "name": "YOUR_SLACKAPI_CREDENTIAL"
+        "gmailOAuth2": {
+          "id": "f7YzPXyLEfwbw1uU",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
+          "mode": "list",
+          "cachedResultName": "Claude-n8n Job Parser List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Job List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "gate_passed": "={{ $json.gate_passed }}",
+            "fitment_score": "={{ $json.fitment_score }}",
+            "fitment_band": "={{ $json.fitment_band }}",
+            "threshold": "={{ $json.threshold }}",
+            "gate_overridden": "={{ $json.gate_overridden }}",
+            "dimension_scores": "={{ $json.dimension_scores }}",
+            "gap_register": "={{ $json.gap_register }}",
+            "keyword_match": "={{ $json.keyword_match }}",
+            "semantic_match": "={{ $json.semantic_match }}",
+            "id": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "postedAt",
+              "displayName": "postedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyName",
+              "displayName": "companyName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "descriptionHtml",
+              "displayName": "descriptionHtml",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "descriptionText",
+              "displayName": "descriptionText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "employmentType",
+              "displayName": "employmentType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "applyUrl",
+              "displayName": "applyUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "seniorityLevel",
+              "displayName": "seniorityLevel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "salary",
+              "displayName": "salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "benefits",
+              "displayName": "benefits",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "applicantsCount",
+              "displayName": "applicantsCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "gate_passed",
+              "displayName": "gate_passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fitment_score",
+              "displayName": "fitment_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fitment_band",
+              "displayName": "fitment_band",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "threshold",
+              "displayName": "threshold",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gate_overridden",
+              "displayName": "gate_overridden",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dimension_scores",
+              "displayName": "dimension_scores",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gap_register",
+              "displayName": "gap_register",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keyword_match",
+              "displayName": "keyword_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "semantic_match",
+              "displayName": "semantic_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyLogo",
+              "displayName": "companyLogo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyDescription",
+              "displayName": "companyDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyLinkedinUrl",
+              "displayName": "companyLinkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyEmployeesCount",
+              "displayName": "companyEmployeesCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress",
+              "displayName": "companyAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/type",
+              "displayName": "companyAddress/type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/streetAddress",
+              "displayName": "companyAddress/streetAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/postalCode",
+              "displayName": "companyAddress/postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressRegion",
+              "displayName": "companyAddress/addressRegion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressLocality",
+              "displayName": "companyAddress/addressLocality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressCountry",
+              "displayName": "companyAddress/addressCountry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companySlogan",
+              "displayName": "companySlogan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyWebsite",
+              "displayName": "companyWebsite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobFunction",
+              "displayName": "jobFunction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "industries",
+              "displayName": "industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inputUrl",
+              "displayName": "inputUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "refId",
+              "displayName": "refId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "trackingId",
+              "displayName": "trackingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterName",
+              "displayName": "jobPosterName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterPhoto",
+              "displayName": "jobPosterPhoto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterProfileUrl",
+              "displayName": "jobPosterProfileUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterTitle",
+              "displayName": "jobPosterTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "_src",
+              "displayName": "_src",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2400,
+        128
+      ],
+      "id": "221bb8f5-9d3b-4a6d-82b7-086a9b81662c",
+      "name": "Update sheet on gate failed",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cxrmEWyoevNmEiHe",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
+          "mode": "list",
+          "cachedResultName": "Claude-n8n Job Parser List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Job List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "postedAt",
+              "displayName": "postedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyName",
+              "displayName": "companyName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descriptionHtml",
+              "displayName": "descriptionHtml",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descriptionText",
+              "displayName": "descriptionText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "employmentType",
+              "displayName": "employmentType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "applyUrl",
+              "displayName": "applyUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "seniorityLevel",
+              "displayName": "seniorityLevel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "salary",
+              "displayName": "salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "benefits",
+              "displayName": "benefits",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "applicantsCount",
+              "displayName": "applicantsCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gate_passed",
+              "displayName": "gate_passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fitment_score",
+              "displayName": "fitment_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fitment_band",
+              "displayName": "fitment_band",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "threshold",
+              "displayName": "threshold",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gate_overridden",
+              "displayName": "gate_overridden",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dimension_scores",
+              "displayName": "dimension_scores",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gap_register",
+              "displayName": "gap_register",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keyword_match",
+              "displayName": "keyword_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "semantic_match",
+              "displayName": "semantic_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyLogo",
+              "displayName": "companyLogo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyDescription",
+              "displayName": "companyDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyLinkedinUrl",
+              "displayName": "companyLinkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyEmployeesCount",
+              "displayName": "companyEmployeesCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress",
+              "displayName": "companyAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/type",
+              "displayName": "companyAddress/type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/streetAddress",
+              "displayName": "companyAddress/streetAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/postalCode",
+              "displayName": "companyAddress/postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/addressRegion",
+              "displayName": "companyAddress/addressRegion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/addressLocality",
+              "displayName": "companyAddress/addressLocality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyAddress/addressCountry",
+              "displayName": "companyAddress/addressCountry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companySlogan",
+              "displayName": "companySlogan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyWebsite",
+              "displayName": "companyWebsite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobFunction",
+              "displayName": "jobFunction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "industries",
+              "displayName": "industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "inputUrl",
+              "displayName": "inputUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "refId",
+              "displayName": "refId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trackingId",
+              "displayName": "trackingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobPosterName",
+              "displayName": "jobPosterName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobPosterPhoto",
+              "displayName": "jobPosterPhoto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobPosterProfileUrl",
+              "displayName": "jobPosterProfileUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobPosterTitle",
+              "displayName": "jobPosterTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "_src",
+              "displayName": "_src",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "af2d47c2-dc25-4b33-9c86-c929a364c7d7",
+      "name": "Update job details",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cxrmEWyoevNmEiHe",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
+          "mode": "list",
+          "cachedResultName": "Claude-n8n Job Parser List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Job List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "fitment_score": "={{ $json.fitment_score }}",
+            "gate_passed": "={{ $json.gate_passed }}",
+            "fitment_band": "={{ $json.fitment_band }}",
+            "gate_overridden": "={{ $json.gate_overridden }}",
+            "threshold": "={{ $json.threshold }}",
+            "dimension_scores": "={{ $json.dimension_scores }}",
+            "gap_register": "={{ $json.gap_register }}",
+            "keyword_match": "={{ $json.keyword_match }}",
+            "semantic_match": "={{ $json.semantic_match }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "postedAt",
+              "displayName": "postedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyName",
+              "displayName": "companyName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "descriptionHtml",
+              "displayName": "descriptionHtml",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "descriptionText",
+              "displayName": "descriptionText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "employmentType",
+              "displayName": "employmentType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "applyUrl",
+              "displayName": "applyUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "seniorityLevel",
+              "displayName": "seniorityLevel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "salary",
+              "displayName": "salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "benefits",
+              "displayName": "benefits",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "applicantsCount",
+              "displayName": "applicantsCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "gate_passed",
+              "displayName": "gate_passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fitment_score",
+              "displayName": "fitment_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fitment_band",
+              "displayName": "fitment_band",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "threshold",
+              "displayName": "threshold",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gate_overridden",
+              "displayName": "gate_overridden",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dimension_scores",
+              "displayName": "dimension_scores",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gap_register",
+              "displayName": "gap_register",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keyword_match",
+              "displayName": "keyword_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "semantic_match",
+              "displayName": "semantic_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyLogo",
+              "displayName": "companyLogo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyDescription",
+              "displayName": "companyDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyLinkedinUrl",
+              "displayName": "companyLinkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyEmployeesCount",
+              "displayName": "companyEmployeesCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress",
+              "displayName": "companyAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/type",
+              "displayName": "companyAddress/type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/streetAddress",
+              "displayName": "companyAddress/streetAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/postalCode",
+              "displayName": "companyAddress/postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressRegion",
+              "displayName": "companyAddress/addressRegion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressLocality",
+              "displayName": "companyAddress/addressLocality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressCountry",
+              "displayName": "companyAddress/addressCountry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companySlogan",
+              "displayName": "companySlogan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyWebsite",
+              "displayName": "companyWebsite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobFunction",
+              "displayName": "jobFunction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "industries",
+              "displayName": "industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inputUrl",
+              "displayName": "inputUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "refId",
+              "displayName": "refId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "trackingId",
+              "displayName": "trackingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterName",
+              "displayName": "jobPosterName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterPhoto",
+              "displayName": "jobPosterPhoto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterProfileUrl",
+              "displayName": "jobPosterProfileUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterTitle",
+              "displayName": "jobPosterTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "_src",
+              "displayName": "_src",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2592,
+        -336
+      ],
+      "id": "649258f3-e7ec-4541-ba92-861f3143cc9d",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cxrmEWyoevNmEiHe",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "00 09 * * MON-SAT"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e19b96ff-26c9-4d02-a9c9-71df9a73651a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1232,
+        0
+      ],
+      "id": "229259cf-3e85-4027-8e2f-d29cbaa46fe0",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2512,
+        16
+      ],
+      "id": "fd7f2b61-7058-48ef-8a82-1479994833e7",
+      "name": "Wait",
+      "webhookId": "49c37ea3-6d97-46f9-b604-5ebe10e359ff"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3056,
+        672
+      ],
+      "id": "cff88af8-0566-4823-9d84-a76eee4aabf2",
+      "name": "Wait1",
+      "webhookId": "aba77203-8c52-4fb1-87e8-e2e7258f2f56"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM",
+          "mode": "list",
+          "cachedResultName": "Claude-n8n Job Parser List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Job List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ilVTQLA8jde3sk6r8Q4U9epqefX6VZ--QS33O_NBmUM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Application Status": "Evaluated",
+            "id": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "postedAt",
+              "displayName": "postedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyName",
+              "displayName": "companyName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "descriptionHtml",
+              "displayName": "descriptionHtml",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "descriptionText",
+              "displayName": "descriptionText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "employmentType",
+              "displayName": "employmentType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "applyUrl",
+              "displayName": "applyUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "seniorityLevel",
+              "displayName": "seniorityLevel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "salary",
+              "displayName": "salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "benefits",
+              "displayName": "benefits",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "applicantsCount",
+              "displayName": "applicantsCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "gate_passed",
+              "displayName": "gate_passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "fitment_score",
+              "displayName": "fitment_score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "fitment_band",
+              "displayName": "fitment_band",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "threshold",
+              "displayName": "threshold",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "gate_overridden",
+              "displayName": "gate_overridden",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "dimension_scores",
+              "displayName": "dimension_scores",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "gap_register",
+              "displayName": "gap_register",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "keyword_match",
+              "displayName": "keyword_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "semantic_match",
+              "displayName": "semantic_match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyLogo",
+              "displayName": "companyLogo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyDescription",
+              "displayName": "companyDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyLinkedinUrl",
+              "displayName": "companyLinkedinUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyEmployeesCount",
+              "displayName": "companyEmployeesCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress",
+              "displayName": "companyAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/type",
+              "displayName": "companyAddress/type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/streetAddress",
+              "displayName": "companyAddress/streetAddress",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/postalCode",
+              "displayName": "companyAddress/postalCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressRegion",
+              "displayName": "companyAddress/addressRegion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressLocality",
+              "displayName": "companyAddress/addressLocality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyAddress/addressCountry",
+              "displayName": "companyAddress/addressCountry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companySlogan",
+              "displayName": "companySlogan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "companyWebsite",
+              "displayName": "companyWebsite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobFunction",
+              "displayName": "jobFunction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "industries",
+              "displayName": "industries",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "inputUrl",
+              "displayName": "inputUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "refId",
+              "displayName": "refId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "trackingId",
+              "displayName": "trackingId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterName",
+              "displayName": "jobPosterName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterPhoto",
+              "displayName": "jobPosterPhoto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterProfileUrl",
+              "displayName": "jobPosterProfileUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "jobPosterTitle",
+              "displayName": "jobPosterTitle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "_src",
+              "displayName": "_src",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Application Status",
+              "displayName": "Application Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1488,
+        -192
+      ],
+      "id": "efcf2be6-47ba-423f-bc52-219c8cac9651",
+      "name": "Update eval status",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cxrmEWyoevNmEiHe",
+          "name": "Google Sheets account"
         }
       }
     }
   ],
   "pinData": {},
   "connections": {
-    "When clicking \u2018Execute workflow\u2019": {
-      "main": [
-        [
-          {
-            "node": "Run an Actor and get dataset",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Read All Jobs",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Run an Actor and get dataset": {
       "main": [
         [
@@ -1299,30 +2543,7 @@
       "main": [
         [
           {
-            "node": "Append or update row in sheet",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Append or update row in sheet": {
-      "main": [
-        [
-          {
-            "node": "Loop Over Items",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Loop Over Items": {
-      "main": [
-        [],
-        [
-          {
-            "node": "Edit Fields",
+            "node": "Update job details",
             "type": "main",
             "index": 0
           }
@@ -1410,21 +2631,26 @@
       "main": [
         [
           {
-            "node": "AI Agent \u2014 cv-creator Step A",
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Update row in sheet",
+            "node": "Update sheet on gate failed",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "AI Agent \u2014 cv-creator Step A": {
+    "AI Agent — cv-creator Step A": {
       "main": [
         [
           {
@@ -1450,7 +2676,7 @@
       "ai_languageModel": [
         [
           {
-            "node": "AI Agent \u2014 cv-creator Step A",
+            "node": "AI Agent — cv-creator Step A",
             "type": "ai_languageModel",
             "index": 0
           }
@@ -1494,7 +2720,7 @@
       "ai_tool": [
         [
           {
-            "node": "AI Agent \u2014 cv-creator Step A",
+            "node": "AI Agent — cv-creator Step A",
             "type": "ai_tool",
             "index": 0
           }
@@ -1505,14 +2731,25 @@
       "main": [
         [
           {
-            "node": "Upload a file",
+            "node": "Send a message",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Upload a file": {
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update job details": {
       "main": [
         [
           {
@@ -1522,14 +2759,82 @@
           }
         ]
       ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor and get dataset",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read All Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Update eval status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "AI Agent — cv-creator Step A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update sheet on gate failed": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
+  "versionId": "7c88920b-f79d-4bfe-b85d-7a4a24e7bc05",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "a191434bf86663530c819b6f500c74677f59141dc3ebeaa8b224043990338366"
