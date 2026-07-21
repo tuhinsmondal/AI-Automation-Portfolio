@@ -20,7 +20,7 @@ Log new roles to Google Sheets tracker
         ▼
 AI Agent: score fitment vs. master CV (8-dimension model, 70% pass gate)
         │
-        ├── Below gate ──> log score, stop (no CV writing wasted)
+        ├── Below gate ──> log score, stop (no CV writing wasted), loop back
         │
         └── Above gate ──▼
                  AI Agent: rewrite CV bullets to match the JD
@@ -32,7 +32,7 @@ AI Agent: score fitment vs. master CV (8-dimension model, 70% pass gate)
                  Generate formatted .docx
                           │
                           ▼
-                 Update tracker + upload to Slack
+                 Update tracker + upload to gmail + send email with CV and job link
 ```
 
 ## Why this exists
@@ -45,7 +45,7 @@ Manually tailoring a CV for every job posting doesn't scale, and skipping tailor
 - **[Apify](https://apify.com)** — job listing scraping
 - **Google Sheets** — application tracker / dedupe store
 - **Anthropic Claude API** — fitment scoring agent + CV rewrite agent
-- **Slack** — delivery of the final tailored CV
+- **Gmail** — delivery of the final tailored CV + Job link
 
 ## Repo contents
 
