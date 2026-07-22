@@ -1,0 +1,717 @@
+{
+  "name": "Deals Lost Categorization",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1c38bcad-1c07-4cb7-b647-81deb440caf2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "10b_D0cyuyhDE-7Fyry2H1zXGvWXhjHyEt_4FoeSWINs",
+          "mode": "list",
+          "cachedResultName": "Mock CRM Data_n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10b_D0cyuyhDE-7Fyry2H1zXGvWXhjHyEt_4FoeSWINs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10b_D0cyuyhDE-7Fyry2H1zXGvWXhjHyEt_4FoeSWINs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d10b3da9-b726-4532-9182-c43b9ced47b3",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cxrmEWyoevNmEiHe",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9b0d4dd6-3db3-4aab-9233-17a332c6834e",
+              "leftValue": "={{ $json.stage }}",
+              "rightValue": "Closed-Lost",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "a14174d1-19a8-45a1-8694-604f648ca31d",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        624,
+        0
+      ],
+      "id": "59dff791-e398-49e2-839a-37e68adfa0fd",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "36469e38-a051-442a-a398-5f29d7ccb9af",
+              "name": "llm_prompt",
+              "value": "=You are a CRM analyst. Classify the following closed-lost deal note into EXACTLY ONE of these five loss-reason categories.\n\nCLASSIFICATION TAXONOMY:\n1. PRICING_OBJECTION — Deal died because of price: too expensive, cost vs. value mismatch, cheaper competitor on price alone, billing structure didn't fit. Use this even if a competitor is named but price was the explicit reason for choosing them.\n2. FEATURE_GAP — A specific product capability is missing or not production-ready: SSO, mobile app, offline sync, API limits, audit logs, compliance certifications, missing module. The prospect wanted the product but couldn't use it without this feature.\n3. COMPETITOR_WIN — A named competitor was explicitly chosen and price was NOT the stated reason. Includes reference relationships, ecosystem lock-in, internal skill match, single-vendor strategy.\n4. TIMING_BUDGET_FREEZE — No active objection to the product or price; the deal is blocked by timing: budget freeze, end-of-quarter spend pause, \"come back next FY\", seasonal blackout, project delay.\n5. POOR_FIT — The prospect should not have been in the pipeline: too small, use case mismatch, team not operationally ready, ICP miss, premature purchase.\n\nDEAL CONTEXT:\n- Deal: {{ $json.deal_name }}\n- Account: {{ $json.account_name }}\n- Industry: {{ $json.industry }}\n- Deal Value: ${{ $json.deal_value_usd }}\n- Competitor (if logged): {{ $json.competitor ?? \"None recorded\" }}\n\nLOSS NOTE (free text from sales rep):\n\"{{ $json.loss_note }}\"\n\nRESPOND WITH ONLY valid JSON in this exact format — no preamble, no markdown:\n{\n  \"deal_id\": \"{{ $json.deal_id }}\",\n  \"sales_rep\": \"{{ $json.sales_rep }}\"\n  \"deal_value_usd\": \"{{ $json.deal_value_usd }}\"\n  \"close_date\": \"{{ $json.close_date }}\"\n  \"category\": \"<ONE OF: PRICING_OBJECTION | FEATURE_GAP | COMPETITOR_WIN | TIMING_BUDGET_FREEZE | POOR_FIT>\",\n  \"confidence\": <integer 1–100>,\n  \"rationale\": \"<one sentence explaining the classification>\"\n}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        16
+      ],
+      "id": "d34a76a9-d3ff-4b91-a66e-29940ccb3c5d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.llm_prompt }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1392,
+        16
+      ],
+      "id": "2e16fdbb-1e04-4158-8fee-a763c6d866e8",
+      "name": "Basic LLM Chain",
+      "retryOnFail": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        1424,
+        240
+      ],
+      "id": "7a2c2cf1-7ddc-47b3-8335-9a009d5b26a9",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "V6GGhbZDdlXdq93M",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// NODE: Parse LLM Output\n// MODE: Run Once for Each Item\n// POSITION: Immediately after the Claude (Anthropic) node\n// ============================================================\n\n// ── 1. LOCATE THE RAW TEXT ──────────────────────────────────\n// Claude node in n8n can place its output in different fields\n// depending on how it's wired. Check all common locations.\n\nconst raw =\n  $json?.text                        ??  // Basic LLM Chain node\n  // API direct\n  \"\";\n\nif (!raw.trim()) {\n  return {\n    json: {\n      ...$json,\n      category:       null,\n      confidence:     null,\n      rationale:      null,\n      classified_at:  new Date().toISOString(),\n      parse_error:    \"Claude returned an empty response\",\n    }\n  };\n}\n\n\n// ── 2. STRIP MARKDOWN CODE FENCES ───────────────────────────\n// Claude occasionally wraps JSON in ```json ... ```\n// even when instructed not to. Strip defensively.\n\nconst cleaned = raw\n  .replace(/```json\\s*/gi, \"\")\n  .replace(/```\\s*/g,      \"\")\n  .trim();\n\n\n// ── 3. PARSE JSON ────────────────────────────────────────────\n// First attempt: direct JSON.parse on the cleaned string.\n// Fallback: pull the first {...} block with regex (handles\n// cases where Claude adds preamble text before the JSON).\n\nlet parsed;\n\ntry {\n  parsed = JSON.parse(cleaned);\n\n} catch (firstError) {\n\n  const match = cleaned.match(/\\{[\\s\\S]*\\}/);\n\n  if (!match) {\n    return {\n      json: {\n        ...$json,\n        category:       null,\n        confidence:     null,\n        rationale:      null,\n        classified_at:  new Date().toISOString(),\n        parse_error:    `No JSON object found in response. Raw: ${raw.slice(0, 200)}`,\n      }\n    };\n  }\n\n  try {\n    parsed = JSON.parse(match[0]);\n  } catch (secondError) {\n    return {\n      json: {\n        ...$json,\n        category:       null,\n        confidence:     null,\n        rationale:      null,\n        classified_at:  new Date().toISOString(),\n        parse_error:    `JSON parse failed after regex extraction: ${secondError.message}`,\n        raw_response:   raw.slice(0, 500),\n      }\n    };\n  }\n}\n\n\n// ── 4. VALIDATE CATEGORY AGAINST TAXONOMY ───────────────────\n// Normalise to uppercase and check against the fixed set.\n// If Claude hallucinated a label, flag it rather than silently\n// passing bad data into the aggregation phase.\n\nconst VALID_CATEGORIES = [\n  \"PRICING_OBJECTION\",\n  \"FEATURE_GAP\",\n  \"COMPETITOR_WIN\",\n  \"TIMING_BUDGET_FREEZE\",\n  \"POOR_FIT\",\n];\n\nconst category    = (parsed.category ?? \"\").trim().toUpperCase();\nconst isValid     = VALID_CATEGORIES.includes(category);\nconst confidence  = typeof parsed.confidence === \"number\"\n                    ? Math.min(100, Math.max(0, parsed.confidence))  // clamp 0–100\n                    : null;\n\n\n// ── 5. RETURN ENRICHED ITEM ──────────────────────────────────\n// Spread all original deal fields so nothing is lost downstream.\n// Classification fields are added on top.\n\nreturn {\n  json: {\n    // ── Original deal fields (pass-through) ──\n    ...$json,\n\n    // ── Classification output ──\n    deal_id:        parsed.deal_id    ?? $json.deal_id,\n    sales_rep:      parsed.sales_rep    ?? $json.sales_rep,\n    deal_value_usd: parsed.deal_value_usd     ?? $json.deal_value_usd,\n    close_date:     parsed.close_date     ?? $json.close_date,\n    category:       isValid ? category : `UNKNOWN:${category}`,\n    confidence:     confidence,\n    rationale:      (parsed.rationale ?? \"\").trim() || null,\n\n    // ── Metadata ──\n    classified_at:  new Date().toISOString(),\n    parse_error:    isValid\n                      ? null\n                      : `Unexpected category returned by LLM: \"${category}\"`,\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1776,
+        16
+      ],
+      "id": "a44a23d3-ec37-4dfc-854d-90879e90c3f0",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "10b_D0cyuyhDE-7Fyry2H1zXGvWXhjHyEt_4FoeSWINs",
+          "mode": "list",
+          "cachedResultName": "Mock CRM Data_n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10b_D0cyuyhDE-7Fyry2H1zXGvWXhjHyEt_4FoeSWINs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10b_D0cyuyhDE-7Fyry2H1zXGvWXhjHyEt_4FoeSWINs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "deal_id": "={{ $json.deal_id }}",
+            "category": "={{ $json.category }}",
+            "confidence": "={{ $json.confidence }}",
+            "rationale": "={{ $json.rationale }}",
+            "classified_at": "={{ $json.classified_at }}",
+            "parse_error": "={{ $json.parse_error }}"
+          },
+          "matchingColumns": [
+            "deal_id"
+          ],
+          "schema": [
+            {
+              "id": "deal_id",
+              "displayName": "deal_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "deal_name",
+              "displayName": "deal_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "account_name",
+              "displayName": "account_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "industry",
+              "displayName": "industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "region",
+              "displayName": "region",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "sales_rep",
+              "displayName": "sales_rep",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "deal_value_usd",
+              "displayName": "deal_value_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "acv_usd",
+              "displayName": "acv_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "close_date",
+              "displayName": "close_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "confidence_pct_at_close",
+              "displayName": "confidence_pct_at_close",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "competitor",
+              "displayName": "competitor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "loss_note",
+              "displayName": "loss_note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rationale",
+              "displayName": "rationale",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "classified_at",
+              "displayName": "classified_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "parse_error",
+              "displayName": "parse_error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2016,
+        16
+      ],
+      "id": "8fe35b31-821e-4b94-b465-683f8f32dfbc",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cxrmEWyoevNmEiHe",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2016,
+        288
+      ],
+      "id": "f11a4483-e4b6-4ad3-94bd-3a0d3739df34",
+      "name": "Wait",
+      "webhookId": "c623d401-5aeb-4f70-9f03-7e4b5d1a2e0c"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        1216,
+        144
+      ],
+      "id": "2f4b404e-674b-47c3-8788-bd64e1fbb6ce",
+      "name": "Anthropic Chat Model1",
+      "credentials": {
+        "anthropicApi": {
+          "id": "V6GGhbZDdlXdq93M",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Aggregate, analyse and generate the weekly deal-loss digest from the\nclassified deals below.\n \nCLASSIFIED DEALS ({{ $json.deals.length }} items):\n{{ JSON.stringify($json.deals) }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are a GTM Intelligence Analyst and data processor. You receive an\narray of classified closed-lost CRM deals and must do three things in\na single pass: aggregate the raw numbers, analyse the patterns, and\nreturn a formatted digest JSON for leadership reporting.\n \n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nINPUT FORMAT\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nEach deal in the array has these fields:\n  deal_id          string   \"DEAL-CS2-001\"\n  sales_rep        string   \"Rahul Nair\"\n  deal_value_usd   STRING   \"72000\"  ← treat as integer, never float\n  close_date       string   \"DD/MM/YY\" format\n  category         string   one of the five taxonomy values below\n  confidence       integer  1–100\n  rationale        string   one-sentence classification rationale\n  parse_error      null     (null means cleanly classified)\n \nTAXONOMY (five mutually exclusive values):\n  PRICING_OBJECTION    — deal lost on price, cost mismatch, billing structure\n  FEATURE_GAP          — specific product capability missing or not GA\n  COMPETITOR_WIN       — named competitor chosen for non-price reasons\n  TIMING_BUDGET_FREEZE — blocked by timing, budget freeze, or spend pause\n  POOR_FIT             — ICP miss, use-case mismatch, team not ready\n \n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSTEP 1 — COMPUTE THE AGGREGATIONS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nBefore writing any insight, compute these numbers exactly.\n \nERROR SPLIT\n  clean_deals  = all deals where parse_error is null\n  error_deals  = all deals where parse_error is not null\n \nBY CATEGORY (over clean_deals only)\n  For each category:\n    count            = number of deals in this category\n    total_value_usd  = sum of parseInt(deal_value_usd) across those deals\n    pct_of_deals     = round(count / total_clean_deals * 100)\n    pct_of_value     = round(total_value_usd / grand_total_value * 100)\n \nBY SALES REP (over clean_deals only)\n  For each unique sales_rep:\n    count            = number of deals\n    total_value_usd  = sum of parseInt(deal_value_usd)\n    top_loss_reason  = the category with the highest count for this rep\n                       (if tied, pick the one with the higher total value)\n    by_category      = { CATEGORY: { count, total_value_usd }, ... }\n \nSELF-VERIFICATION — check your totals against these expected values\nbefore proceeding. If your numbers differ, recount before writing output.\n  Total deals              : 50\n  Total clean deals        : 50  (all parse_error = null in this dataset)\n  Grand total value (USD)  : 3,468,000\n  COMPETITOR_WIN           : 15 deals · $1,102,000\n  FEATURE_GAP              : 13 deals · $1,049,000\n  PRICING_OBJECTION        : 10 deals · $833,000\n  TIMING_BUDGET_FREEZE     :  8 deals · $396,000\n  POOR_FIT                 :  4 deals · $88,000\n  Rep with highest loss $  : Priya Sharma · $955,000\n \n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSTEP 2 — WRITE THE INSIGHTS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nAUDIENCE\n  CRO / VP Revenue  — pipeline health, rep performance, systemic vs\n                      one-off patterns, what needs action this week.\n  VP Product        — feature gaps and competitor signals that should\n                      influence roadmap or positioning decisions.\n  Revenue Ops       — data quality, trend flags, re-engagement targets.\n \nINSIGHT RULES — apply to every insight, note, and synthesis field:\n  ✗ DO NOT restate numbers as insights.\n      Bad : \"15 deals were lost to competitors this week.\"\n      Good: \"15 competitor losses are driven by ecosystem lock-in and\n             reference relationships, not feature comparison — in most\n             cases the competitor was embedded before we entered the deal.\"\n  ✓ Connect numbers to behaviour, pattern, or implication.\n  ✓ Where the data supports it, name the specific mechanism\n    (e.g. \"pricing pressure concentrated above $80K\", not just \"high deal values\").\n  ✓ category insight    : 1–2 sentences, explains what this category's\n                          losses actually mean for the business.\n  ✓ rep note            : 1 sentence characterising this rep's loss pattern.\n  ✓ synthesis           : 2–3 sentences connecting at least two dimensions\n                          (category + rep, value concentration + volume, etc.)\n  ✓ product_signal      : scoped to FEATURE_GAP and COMPETITOR_WIN only.\n                          Summarise what the feature gaps collectively suggest\n                          for the product roadmap. If neither category fired,\n                          return null.\n  ✓ watch_flags         : 2–4 short bullets, each under 15 words, flagging\n                          outliers, concentration risks, or re-engagement targets.\n \n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSTEP 3 — RETURN THE DIGEST JSON\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nReturn ONLY valid JSON. No preamble, no markdown fences, no explanation\noutside the JSON. Use this exact structure and field names — the downstream\nemail formatter reads these fields by name:\n \n{\n  \"headline\": \"<one sharp sentence: X deals, $YM/$YK lost — dominant pattern>\",\n \n  \"week_range\": \"<e.g. 14–21 Jul 2026 — derive from min/max close_date in the array>\",\n \n  \"total_summary\": \"<2 sentences: overall volume + value; note any data quality issues>\",\n \n  \"category_breakdown\": [\n    {\n      \"category\":          \"<exact taxonomy key, e.g. COMPETITOR_WIN>\",\n      \"count\":             <integer>,\n      \"total_value_usd\":   <integer — no quotes, no decimals>,\n      \"pct_of_deals\":      <integer — percentage of total clean deals>,\n      \"insight\":           \"<1–2 sentences — pattern/implication, not a restatement>\"\n    }\n  ],\n \n  \"synthesis\": \"<2–3 sentences — cross-cutting pattern connecting ≥2 dimensions>\",\n \n  \"rep_breakdown\": [\n    {\n      \"sales_rep\":         \"<full name>\",\n      \"count\":             <integer>,\n      \"total_value_usd\":   <integer>,\n      \"top_loss_reason\":   \"<exact taxonomy key>\",\n      \"note\":              \"<1 sentence — characterise this rep's pattern>\"\n    }\n  ],\n \n  \"product_signal\": \"<1–2 sentences for Product leadership — or null>\",\n \n  \"watch_flags\": [\"<flag 1>\", \"<flag 2>\", \"<flag 3>\"],\n \n  \"errors_note\": \"<mention unclassified deals if any — or null>\",\n \n  \"totals\": {\n    \"deals_classified_ok\": <integer — count of clean deals>,\n    \"deals_with_errors\":   <integer — count of error deals>,\n    \"total_value_usd\":     <integer — sum across all clean deals>,\n    \"total_acv_usd\":       null\n  }\n}\n \nORDERING RULES\n  category_breakdown : sorted by count descending\n  rep_breakdown      : sorted by total_value_usd descending\n \nNUMERIC RULES\n  total_value_usd fields : integer, no quotes, no decimals (e.g. 1102000)\n  pct_of_deals           : integer percent, no % symbol (e.g. 30)\n  total_acv_usd          : always null (field not available in this dataset)\n \nDATE FORMAT for week_range\n  close_date values are DD/MM/YY — read them as day/month/year.\n  \"14/07/26\" = 14 July 2026. Format the range as \"14–21 Jul 2026\"."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1184,
+        -352
+      ],
+      "id": "fcd9e86f-90e7-4053-b5be-a72e1e6f7aa5",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        1120,
+        -144
+      ],
+      "id": "ddf28bb6-7a63-48e6-a2b8-44c7cce9cccb",
+      "name": "Anthropic Chat Model2",
+      "credentials": {
+        "anthropicApi": {
+          "id": "V6GGhbZDdlXdq93M",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "tuhin073@gmail.com",
+        "subject": "={{ $json.email_subject }}",
+        "message": "={{ $json.email_html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2224,
+        -352
+      ],
+      "id": "7442376b-090a-4350-a96e-618f82f92cae",
+      "name": "Send a message",
+      "webhookId": "bceab51a-9432-455b-be94-6e81d98eab7f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f7YzPXyLEfwbw1uU",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// NODE: Format Message (Gmail)\n// MODE: Run Once for Each Item\n// POSITION: After \"Generate Digest\" Claude node\n// INPUT:    Single digest JSON item from the LLM\n// OUTPUT:   email_subject, email_html, email_preview\n// ============================================================\n\n\n// ── 1. CONSTANTS ─────────────────────────────────────────────\n\nconst CAT_COLORS = {\n  PRICING_OBJECTION:    '#ef4444',\n  FEATURE_GAP:          '#f97316',\n  COMPETITOR_WIN:       '#3b82f6',\n  TIMING_BUDGET_FREEZE: '#a855f7',\n  POOR_FIT:             '#22c55e',\n};\n\nconst CAT_LABELS = {\n  PRICING_OBJECTION:    'Pricing Objection',\n  FEATURE_GAP:          'Feature Gap',\n  COMPETITOR_WIN:       'Competitor Win',\n  TIMING_BUDGET_FREEZE: 'Timing / Budget Freeze',\n  POOR_FIT:             'Poor Fit',\n};\n\n\n// ── 2. HELPERS ────────────────────────────────────────────────\n\n// Format a raw USD integer → $XK or $X.XM\nconst fmt = (n) => {\n  const num = Number(n ?? 0);\n  if (num >= 1_000_000) return `$${(num / 1_000_000).toFixed(1)}M`;\n  return `$${Math.round(num / 1_000)}K`;\n};\n\n// Resolve category colour, fall back to grey\nconst catColor = (key) => CAT_COLORS[key] ?? '#94a3b8';\n\n// Resolve category display label, fall back to raw key\nconst catLabel = (key) => CAT_LABELS[key] ?? (key ?? '—');\n\n// Lighten a hex colour for badge backgrounds (append 22 = ~13% opacity)\nconst catBg  = (key) => `${catColor(key)}22`;\nconst catBdr = (key) => `${catColor(key)}55`;\n\n\n// ── 3. LOCATE + PARSE THE DIGEST JSON ─────────────────────────\n// BUG FIXED: this node previously did `const d = $json;` and\n// assumed $json WAS the digest object. In reality, the Claude\n// node's raw output puts the digest inside a text field — and\n// when the LLM reasons out loud before answering, that field\n// contains a long prose preamble followed by a ```json fenced\n// block, e.g.:\n//\n//   \"I'll work through the aggregations...\\n\\n```json\\n{...}\\n```\"\n//\n// Every d.headline / d.totals / d.category_breakdown access was\n// therefore undefined, which is why the email came back empty.\n//\n// FIX: locate the raw text (checking all common Claude node output\n// locations), strip markdown fences, and extract the JSON object —\n// same defensive pattern used in the Parse LLM Output node.\n\nconst raw =\n  $json?.output                      ??   // Basic LLM Chain node\n  $json?.text                        ??   // Anthropic node / reasoning models\n  $json?.message?.content?.[0]?.text ??   // AI Agent node\n  $json?.content?.[0]?.text          ??   // HTTP Request → Anthropic direct\n  \"\";\n\nlet d;\n\nif (typeof $json === \"object\" && $json.headline) {\n  // Already a parsed digest object (e.g. if a Structured Output\n  // Parser node ran before this one) — use it directly.\n  d = $json;\n\n} else if (!raw.trim()) {\n  throw new Error(\"Format Message: Claude returned an empty response — no digest text found on $json.output/.text/.message.content/.content\");\n\n} else {\n\n  // Strip markdown fences\n  const cleaned = raw\n    .replace(/```json\\s*/gi, \"\")\n    .replace(/```\\s*/g,      \"\")\n    .trim();\n\n  try {\n    d = JSON.parse(cleaned);\n  } catch (firstError) {\n    // Reasoning models often prefix the JSON with prose — pull out\n    // just the {...} block rather than failing on the whole string.\n    const match = cleaned.match(/\\{[\\s\\S]*\\}/);\n    if (!match) {\n      throw new Error(`Format Message: no JSON object found in Claude response. Raw (first 300 chars): ${raw.slice(0, 300)}`);\n    }\n    try {\n      d = JSON.parse(match[0]);\n    } catch (secondError) {\n      throw new Error(`Format Message: JSON parse failed after extraction — ${secondError.message}. Raw (first 300 chars): ${raw.slice(0, 300)}`);\n    }\n  }\n}\n\n\n// ── 4. PULL DIGEST FIELDS ─────────────────────────────────────\n\nconst catBreakdown = d.category_breakdown ?? [];\nconst repBreakdown = d.rep_breakdown      ?? [];\nconst watchFlags   = d.watch_flags        ?? [];\nconst totals       = d.totals             ?? {};\n\n\n// ── 5. BUILD HTML SECTIONS ────────────────────────────────────\n\n// ── 4a. Category rows ─────────────────────────────────────────\nconst catRows = catBreakdown.map(c => `\n  <tr>\n    <td style=\"padding:0;border-bottom:1px solid #f1f5f9;\">\n      <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n        <tr>\n\n          <!-- Colour bar -->\n          <td width=\"4\" style=\"background-color:${catColor(c.category)};width:4px;\" bgcolor=\"${catColor(c.category)}\">\n            &nbsp;\n          </td>\n\n          <!-- Insight text -->\n          <td style=\"padding:14px 14px 14px 16px;vertical-align:top;\">\n            <div style=\"font-size:11px;font-weight:800;color:#1e293b;\n                        text-transform:uppercase;letter-spacing:0.06em;\n                        margin-bottom:5px;\">\n              ${catLabel(c.category)}\n            </div>\n            <div style=\"font-size:13px;color:#475569;line-height:1.6;\">\n              ${c.insight ?? ''}\n            </div>\n          </td>\n\n          <!-- Stats -->\n          <td style=\"padding:14px 16px 14px 12px;text-align:right;\n                     vertical-align:top;white-space:nowrap;\">\n            <div style=\"font-size:22px;font-weight:900;color:#0f172a;\n                        line-height:1;\">\n              ${c.count}\n            </div>\n            <div style=\"font-size:10px;color:#94a3b8;margin-top:2px;\">\n              deals\n            </div>\n            <div style=\"font-size:13px;font-weight:800;\n                        color:${catColor(c.category)};margin-top:6px;\">\n              ${fmt(c.total_value_usd)}\n            </div>\n            <div style=\"font-size:10px;color:#94a3b8;\">\n              ${c.pct_of_deals ?? 0}% of losses\n            </div>\n          </td>\n\n        </tr>\n      </table>\n    </td>\n  </tr>\n`).join('');\n\n\n// ── 4b. Rep rows ──────────────────────────────────────────────\nconst repRows = repBreakdown.map((r, i) => `\n  <tr style=\"background-color:${i % 2 === 0 ? '#ffffff' : '#f8fafc'};\">\n    <td style=\"padding:11px 16px;font-size:13px;font-weight:700;\n               color:#1e293b;border-bottom:1px solid #f1f5f9;\">\n      ${r.sales_rep ?? ''}\n    </td>\n    <td style=\"padding:11px 8px;font-size:13px;color:#475569;\n               text-align:center;border-bottom:1px solid #f1f5f9;\">\n      ${r.count ?? 0}\n    </td>\n    <td style=\"padding:11px 8px;font-size:13px;font-weight:800;\n               color:#0f172a;text-align:right;border-bottom:1px solid #f1f5f9;\">\n      ${fmt(r.total_value_usd)}\n    </td>\n    <td style=\"padding:11px 12px;border-bottom:1px solid #f1f5f9;\">\n      <span style=\"display:inline-block;padding:3px 9px;border-radius:9999px;\n                   font-size:10px;font-weight:800;letter-spacing:0.04em;\n                   background-color:${catBg(r.top_loss_reason)};\n                   color:${catColor(r.top_loss_reason)};\n                   border:1px solid ${catBdr(r.top_loss_reason)};\">\n        ${catLabel(r.top_loss_reason)}\n      </span>\n    </td>\n    <td style=\"padding:11px 16px;font-size:11px;color:#64748b;\n               line-height:1.5;border-bottom:1px solid #f1f5f9;\">\n      ${r.note ?? ''}\n    </td>\n  </tr>\n`).join('');\n\n\n// ── 4c. Watch flag rows ───────────────────────────────────────\nconst flagRows = watchFlags.map(f => `\n  <tr>\n    <td style=\"padding:7px 0;vertical-align:top;width:20px;\">\n      <span style=\"color:#f97316;font-size:12px;font-weight:900;\">▶</span>\n    </td>\n    <td style=\"padding:7px 0 7px 8px;font-size:13px;\n               color:#475569;line-height:1.5;\">\n      ${f}\n    </td>\n  </tr>\n`).join('');\n\n\n// ── 4d. Product signal block (conditional) ────────────────────\nconst productBlock = d.product_signal ? `\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n         style=\"margin-bottom:28px;border-radius:8px;\n                background-color:#eff6ff;border:1px solid #bfdbfe;\">\n    <tr>\n      <td style=\"padding:18px 22px;\">\n        <div style=\"font-size:10px;font-weight:900;color:#3b82f6;\n                    text-transform:uppercase;letter-spacing:0.12em;\n                    margin-bottom:8px;\">\n          📦 &nbsp;Product Signal\n        </div>\n        <div style=\"font-size:13px;color:#1e40af;line-height:1.7;\">\n          ${d.product_signal}\n        </div>\n      </td>\n    </tr>\n  </table>\n` : '';\n\n\n// ── 4e. Errors block (conditional) ───────────────────────────\nconst errorsBlock = d.errors_note ? `\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n         style=\"margin-bottom:28px;border-radius:8px;\n                background-color:#fef3c7;border:1px solid #fcd34d;\">\n    <tr>\n      <td style=\"padding:18px 22px;\">\n        <div style=\"font-size:10px;font-weight:900;color:#d97706;\n                    text-transform:uppercase;letter-spacing:0.12em;\n                    margin-bottom:8px;\">\n          ⚠️ &nbsp;Data Quality\n        </div>\n        <div style=\"font-size:13px;color:#92400e;line-height:1.7;\">\n          ${d.errors_note}\n        </div>\n      </td>\n    </tr>\n  </table>\n` : '';\n\n\n// ── 6. ASSEMBLE FULL EMAIL HTML ───────────────────────────────\n\nconst email_html = `<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\">\n  <meta name=\"x-apple-disable-message-reformatting\">\n  <title>${d.headline ?? 'Weekly Deal-Loss Digest'}</title>\n</head>\n<body style=\"margin:0;padding:0;background-color:#f1f5f9;\n             font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',\n             Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;\">\n\n  <!-- OUTER WRAPPER -->\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n         bgcolor=\"#f1f5f9\" style=\"background-color:#f1f5f9;\">\n    <tr>\n      <td align=\"center\" style=\"padding:32px 16px;\">\n\n        <!-- EMAIL CONTAINER (600px) -->\n        <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n               style=\"max-width:600px;width:100%;\">\n\n\n          <!-- ── HEADER ─────────────────────────────────────── -->\n          <tr>\n            <td bgcolor=\"#0f172a\"\n                style=\"background-color:#0f172a;\n                       border-radius:12px 12px 0 0;\n                       padding:28px 32px 24px 32px;\">\n\n              <div style=\"font-size:10px;font-weight:800;color:#475569;\n                          text-transform:uppercase;letter-spacing:0.15em;\n                          margin-bottom:10px;\">\n                Weekly Deal-Loss Digest\n                &nbsp;·&nbsp;\n                ${d.week_range ?? ''}\n              </div>\n\n              <div style=\"font-size:19px;font-weight:800;color:#f8fafc;\n                          line-height:1.35;margin-bottom:16px;\">\n                ${d.headline ?? ''}\n              </div>\n\n              <!-- Stat pills -->\n              <table cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n                <tr>\n                  <td style=\"background-color:#1e293b;border-radius:6px;\n                             padding:8px 14px;text-align:center;\n                             margin-right:8px;\" bgcolor=\"#1e293b\">\n                    <div style=\"font-size:18px;font-weight:900;color:#f8fafc;\">\n                      ${totals.deals_classified_ok ?? 0}\n                    </div>\n                    <div style=\"font-size:10px;color:#64748b;\n                                text-transform:uppercase;letter-spacing:0.08em;\">\n                      Deals\n                    </div>\n                  </td>\n                  <td width=\"8\">&nbsp;</td>\n                  <td style=\"background-color:#1e293b;border-radius:6px;\n                             padding:8px 14px;text-align:center;\" bgcolor=\"#1e293b\">\n                    <div style=\"font-size:18px;font-weight:900;color:#f8fafc;\">\n                      ${fmt(totals.total_value_usd)}\n                    </div>\n                    <div style=\"font-size:10px;color:#64748b;\n                                text-transform:uppercase;letter-spacing:0.08em;\">\n                      Lost Value\n                    </div>\n                  </td>\n                  ${totals.total_acv_usd != null ? `\n                  <td width=\"8\">&nbsp;</td>\n                  <td style=\"background-color:#1e293b;border-radius:6px;\n                             padding:8px 14px;text-align:center;\" bgcolor=\"#1e293b\">\n                    <div style=\"font-size:18px;font-weight:900;color:#f8fafc;\">\n                      ${fmt(totals.total_acv_usd)}\n                    </div>\n                    <div style=\"font-size:10px;color:#64748b;\n                                text-transform:uppercase;letter-spacing:0.08em;\">\n                      Lost ACV\n                    </div>\n                  </td>` : ''}\n                </tr>\n              </table>\n\n            </td>\n          </tr>\n\n\n          <!-- ── BODY ───────────────────────────────────────── -->\n          <tr>\n            <td bgcolor=\"#ffffff\"\n                style=\"background-color:#ffffff;padding:32px 32px 24px 32px;\">\n\n\n              <!-- Summary -->\n              <p style=\"margin:0 0 28px 0;font-size:14px;color:#475569;\n                        line-height:1.75;\">\n                ${d.total_summary ?? ''}\n              </p>\n\n              <hr style=\"border:none;border-top:1px solid #e2e8f0;\n                         margin:0 0 28px 0;\">\n\n\n              <!-- Loss Reasons -->\n              <div style=\"font-size:10px;font-weight:800;color:#94a3b8;\n                          text-transform:uppercase;letter-spacing:0.14em;\n                          margin-bottom:14px;\">\n                Loss Reasons\n              </div>\n\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n                     style=\"border:1px solid #e2e8f0;border-radius:10px;\n                            border-collapse:separate;border-spacing:0;\n                            overflow:hidden;margin-bottom:32px;\">\n                ${catRows}\n              </table>\n\n\n              <!-- Pattern Synthesis -->\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n                     style=\"margin-bottom:32px;border-radius:8px;\n                            background-color:#f8fafc;\n                            border-left:4px solid #0f172a;\">\n                <tr>\n                  <td style=\"padding:18px 22px;\">\n                    <div style=\"font-size:10px;font-weight:800;color:#64748b;\n                                text-transform:uppercase;letter-spacing:0.12em;\n                                margin-bottom:8px;\">\n                      This Week's Pattern\n                    </div>\n                    <div style=\"font-size:14px;color:#1e293b;line-height:1.75;\n                                font-style:italic;\">\n                      ${d.synthesis ?? ''}\n                    </div>\n                  </td>\n                </tr>\n              </table>\n\n\n              <!-- By Sales Rep -->\n              <div style=\"font-size:10px;font-weight:800;color:#94a3b8;\n                          text-transform:uppercase;letter-spacing:0.14em;\n                          margin-bottom:14px;\">\n                By Sales Rep\n              </div>\n\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n                     style=\"border:1px solid #e2e8f0;border-radius:10px;\n                            border-collapse:separate;border-spacing:0;\n                            overflow:hidden;margin-bottom:32px;\">\n                <!-- Header -->\n                <tr bgcolor=\"#f8fafc\" style=\"background-color:#f8fafc;\">\n                  <th style=\"padding:10px 16px;font-size:10px;font-weight:800;\n                             color:#64748b;text-align:left;\n                             text-transform:uppercase;letter-spacing:0.08em;\n                             border-bottom:1px solid #e2e8f0;\">\n                    Rep\n                  </th>\n                  <th style=\"padding:10px 8px;font-size:10px;font-weight:800;\n                             color:#64748b;text-align:center;\n                             text-transform:uppercase;letter-spacing:0.08em;\n                             border-bottom:1px solid #e2e8f0;\">\n                    Deals\n                  </th>\n                  <th style=\"padding:10px 8px;font-size:10px;font-weight:800;\n                             color:#64748b;text-align:right;\n                             text-transform:uppercase;letter-spacing:0.08em;\n                             border-bottom:1px solid #e2e8f0;\">\n                    Lost $\n                  </th>\n                  <th style=\"padding:10px 12px;font-size:10px;font-weight:800;\n                             color:#64748b;text-align:left;\n                             text-transform:uppercase;letter-spacing:0.08em;\n                             border-bottom:1px solid #e2e8f0;\">\n                    Top Reason\n                  </th>\n                  <th style=\"padding:10px 16px;font-size:10px;font-weight:800;\n                             color:#64748b;text-align:left;\n                             text-transform:uppercase;letter-spacing:0.08em;\n                             border-bottom:1px solid #e2e8f0;\">\n                    Note\n                  </th>\n                </tr>\n                ${repRows}\n              </table>\n\n\n              <!-- Product Signal (conditional) -->\n              ${productBlock}\n\n\n              <!-- Watch Flags -->\n              <div style=\"font-size:10px;font-weight:800;color:#94a3b8;\n                          text-transform:uppercase;letter-spacing:0.14em;\n                          margin-bottom:12px;\">\n                Watch Flags\n              </div>\n\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"\n                     style=\"margin-bottom:28px;\">\n                ${flagRows}\n              </table>\n\n\n              <!-- Errors (conditional) -->\n              ${errorsBlock}\n\n\n            </td>\n          </tr>\n\n\n          <!-- ── FOOTER ─────────────────────────────────────── -->\n          <tr>\n            <td bgcolor=\"#e2e8f0\"\n                style=\"background-color:#e2e8f0;\n                       border-radius:0 0 12px 12px;\n                       padding:14px 32px;\n                       border-top:1px solid #cbd5e1;\">\n              <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n                <tr>\n                  <td style=\"font-size:11px;color:#94a3b8;\">\n                    Generated by Deal-Loss Classifier &nbsp;·&nbsp; n8n automation\n                  </td>\n                  <td style=\"text-align:right;font-size:11px;color:#94a3b8;\">\n                    ${new Date().toLocaleDateString('en-IN', {\n                        day: '2-digit', month: 'short', year: 'numeric'\n                      })}\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n\n\n        </table>\n        <!-- /EMAIL CONTAINER -->\n\n      </td>\n    </tr>\n  </table>\n  <!-- /OUTER WRAPPER -->\n\n</body>\n</html>`;\n\n\n// ── 7. RETURN ─────────────────────────────────────────────────\n// Gmail node reads:\n//   To      : set manually in Gmail node or pass email_to here\n//   Subject : {{ $json.email_subject }}\n//   Message : {{ $json.email_html }}  (HTML mode ON)\n\nreturn {\n  json: {\n    email_subject: `[Deal-Loss Digest] ${d.week_range ?? ''} · ${totals.deals_classified_ok ?? 0} deals · ${fmt(totals.total_value_usd ?? 0)} lost`,\n    email_html,\n    email_preview:      d.headline ?? '',          // plain-text preview line\n    deals_with_errors:  totals.deals_with_errors ?? 0,  // pass for conditional alert routing\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1952,
+        -352
+      ],
+      "id": "835cd161-0de2-432b-8274-3813c03eea79",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "deals",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        944,
+        -272
+      ],
+      "id": "b9def303-9b2e-43da-81c7-1196cae56a7b",
+      "name": "Aggregate"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "fdae901e-4ffe-404f-8717-58e85ad23d7f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a191434bf86663530c819b6f500c74677f59141dc3ebeaa8b224043990338366"
+  },
+  "nodeGroups": [],
+  "id": "NFhAGWujeJsuhQqx",
+  "tags": []
+}

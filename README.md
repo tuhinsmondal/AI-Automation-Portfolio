@@ -22,6 +22,7 @@ working, deployable workflows.
 | Workflow | Category | Status | Description |
 |---|---|---|---|
 | [CRM Hygiene & Pipeline Intelligence Agent](./workflows/crm-hygiene-agent/) | RevOps / GTM | 🟡 In Progress | Flags stale deals, missing CRM fields, and pipeline anomalies. Delivers daily AI briefings via Slack before pipeline reviews. |
+| [Deal Loss Categorization Agent](./workflows/deal-loss-categorization/) | RevOps / GTM | 🟢 Complete | Classifies closed-lost deals into a five-category taxonomy with Claude, then rolls them up into a weekly HTML digest emailed to leadership. |
 
 ---
 
